@@ -1,6 +1,79 @@
 {
- "version": 1,
+ "version": 2,
  "packs": [
+  {
+   "id": "colours",
+   "title": "Colour Burst",
+   "added": "2026-11-29",
+   "puzzles": [
+    {
+     "id": "colours-01",
+     "title": "Liquid Rainbow",
+     "by": "Alexander Grey",
+     "n": 32,
+     "img": "packs/colours/01.webp",
+     "hero": "packs/colours/h/01.webp",
+     "thumb": "packs/colours/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/1428148/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "colours-02",
+     "title": "Flamingo Feathers",
+     "by": "Snapwire",
+     "n": 48,
+     "img": "packs/colours/02.webp",
+     "hero": "packs/colours/h/02.webp",
+     "thumb": "packs/colours/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/88698/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "colours-03",
+     "title": "Bubble Glass",
+     "by": "tom analogicus",
+     "n": 64,
+     "img": "packs/colours/03.webp",
+     "hero": "packs/colours/h/03.webp",
+     "thumb": "packs/colours/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/10736917/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "colours-04",
+     "title": "Golden Leaves",
+     "by": "null kaboompics",
+     "n": 64,
+     "img": "packs/colours/04.webp",
+     "hero": "packs/colours/h/04.webp",
+     "thumb": "packs/colours/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/5750110/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "colours-05",
+     "title": "Rainbow Pencils",
+     "by": "Lucas George Wendt",
+     "n": 96,
+     "img": "packs/colours/05.webp",
+     "hero": "packs/colours/h/05.webp",
+     "thumb": "packs/colours/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/9282312/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "colours-06",
+     "title": "Sprinkles",
+     "by": "Tom Fisk",
+     "n": 128,
+     "img": "packs/colours/06.webp",
+     "hero": "packs/colours/h/06.webp",
+     "thumb": "packs/colours/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/16210119/",
+     "added": "2026-11-29"
+    }
+   ]
+  },
   {
    "id": "flowers",
    "title": "Flowers & Gardens",
@@ -54,6 +127,90 @@
      "hero": "packs/flowers/h/05.webp",
      "thumb": "packs/flowers/t/05.webp",
      "pexels": "https://www.pexels.com/photo/6739738/"
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "title": "Calm Nature",
+   "added": "2026-11-29",
+   "puzzles": [
+    {
+     "id": "nature-01",
+     "title": "Forest Waterfall",
+     "by": "Mick Haupt",
+     "n": 32,
+     "img": "packs/nature/01.webp",
+     "hero": "packs/nature/h/01.webp",
+     "thumb": "packs/nature/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/12104361/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-02",
+     "title": "Mirror Lake",
+     "by": "gang liang",
+     "n": 48,
+     "img": "packs/nature/02.webp",
+     "hero": "packs/nature/h/02.webp",
+     "thumb": "packs/nature/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/36103492/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-03",
+     "title": "Green Tunnel",
+     "by": "Johannes Plenio",
+     "n": 48,
+     "img": "packs/nature/03.webp",
+     "hero": "packs/nature/h/03.webp",
+     "thumb": "packs/nature/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/1437601/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-04",
+     "title": "Palm Beach",
+     "by": "alexandre saraiva carniato",
+     "n": 64,
+     "img": "packs/nature/04.webp",
+     "hero": "packs/nature/h/04.webp",
+     "thumb": "packs/nature/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/6910147/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-05",
+     "title": "Alpine Meadow",
+     "by": "Nadezda Gozin",
+     "n": 64,
+     "img": "packs/nature/05.webp",
+     "hero": "packs/nature/h/05.webp",
+     "thumb": "packs/nature/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/36903664/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-06",
+     "title": "Canyon Light",
+     "by": "Angelica Reyn",
+     "n": 96,
+     "img": "packs/nature/06.webp",
+     "hero": "packs/nature/h/06.webp",
+     "thumb": "packs/nature/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/11183944/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "nature-07",
+     "title": "Rice Terraces",
+     "by": "Q. Hưng Phạm",
+     "n": 96,
+     "img": "packs/nature/07.webp",
+     "hero": "packs/nature/h/07.webp",
+     "thumb": "packs/nature/t/07.webp",
+     "pexels": "https://www.pexels.com/photo/27200219/",
+     "added": "2026-11-29"
     }
    ]
   },
@@ -198,7 +355,259 @@
      "pexels": "https://www.pexels.com/photo/12323407/"
     }
    ]
+  },
+  {
+   "id": "food",
+   "title": "Sweet & Fresh",
+   "added": "2026-11-29",
+   "puzzles": [
+    {
+     "id": "food-01",
+     "title": "Cupcake Window",
+     "by": "Wilson Ren",
+     "n": 32,
+     "img": "packs/food/01.webp",
+     "hero": "packs/food/h/01.webp",
+     "thumb": "packs/food/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/4981623/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "food-02",
+     "title": "Sprinkle Donuts",
+     "by": "Alexander Grey",
+     "n": 48,
+     "img": "packs/food/02.webp",
+     "hero": "packs/food/h/02.webp",
+     "thumb": "packs/food/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/1191639/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "food-03",
+     "title": "Wild Berries",
+     "by": "Sami Aksu",
+     "n": 64,
+     "img": "packs/food/03.webp",
+     "hero": "packs/food/h/03.webp",
+     "thumb": "packs/food/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/11164833/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "food-04",
+     "title": "Pumpkin Harvest",
+     "by": "Alexas Fotos",
+     "n": 64,
+     "img": "packs/food/04.webp",
+     "hero": "packs/food/h/04.webp",
+     "thumb": "packs/food/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/34245637/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "food-05",
+     "title": "Sushi Platter",
+     "by": "Natan Machado Fotografia Gastronômica",
+     "n": 96,
+     "img": "packs/food/05.webp",
+     "hero": "packs/food/h/05.webp",
+     "thumb": "packs/food/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/11064614/",
+     "added": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "hard",
+   "title": "Hard Puzzles",
+   "added": "2026-11-29",
+   "puzzles": [
+    {
+     "id": "hard-01",
+     "title": "Flower Stripes",
+     "by": "Natsuko Aoyama",
+     "n": 192,
+     "img": "packs/hard/01.webp",
+     "hero": "packs/hard/h/01.webp",
+     "thumb": "packs/hard/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/8797282/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-02",
+     "title": "Tulip Basket",
+     "by": "Svetlana B",
+     "n": 192,
+     "img": "packs/hard/02.webp",
+     "hero": "packs/hard/h/02.webp",
+     "thumb": "packs/hard/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/7311450/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-03",
+     "title": "Yellow Tulip Rows",
+     "by": "Iryna Ilieva",
+     "n": 256,
+     "img": "packs/hard/03.webp",
+     "hero": "packs/hard/h/03.webp",
+     "thumb": "packs/hard/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/37597623/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-04",
+     "title": "Hillside Houses",
+     "by": "Frans van Heerden",
+     "n": 256,
+     "img": "packs/hard/04.webp",
+     "hero": "packs/hard/h/04.webp",
+     "thumb": "packs/hard/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/1707257/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-05",
+     "title": "Autumn Fern",
+     "by": "Ali Goode",
+     "n": 300,
+     "img": "packs/hard/05.webp",
+     "hero": "packs/hard/h/05.webp",
+     "thumb": "packs/hard/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/40235466/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-06",
+     "title": "Coral Reef",
+     "by": "Jeffry Surianto",
+     "n": 300,
+     "img": "packs/hard/06.webp",
+     "hero": "packs/hard/h/06.webp",
+     "thumb": "packs/hard/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/9004341/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-07",
+     "title": "Lollipop Stand",
+     "by": "Thang Nguyen",
+     "n": 400,
+     "img": "packs/hard/07.webp",
+     "hero": "packs/hard/h/07.webp",
+     "thumb": "packs/hard/t/07.webp",
+     "pexels": "https://www.pexels.com/photo/36681453/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "hard-08",
+     "title": "Pebble Beach",
+     "by": "Meditatif net",
+     "n": 400,
+     "img": "packs/hard/08.webp",
+     "hero": "packs/hard/h/08.webp",
+     "thumb": "packs/hard/t/08.webp",
+     "pexels": "https://www.pexels.com/photo/30473911/",
+     "added": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "mystery",
+   "title": "Mystery Animals",
+   "added": "2026-11-29",
+   "puzzles": [
+    {
+     "id": "mystery-01",
+     "title": "Eagle Owl",
+     "by": "Erik Karits",
+     "n": 32,
+     "img": "packs/mystery/01.webp",
+     "hero": "packs/mystery/h/01.webp",
+     "thumb": "packs/mystery/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/25559342/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-02",
+     "title": "Red Panda",
+     "by": "Matej Bizjak",
+     "n": 48,
+     "img": "packs/mystery/02.webp",
+     "hero": "packs/mystery/h/02.webp",
+     "thumb": "packs/mystery/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/30395789/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-03",
+     "title": "Chameleon",
+     "by": "Amar Preciado",
+     "n": 48,
+     "img": "packs/mystery/03.webp",
+     "hero": "packs/mystery/h/03.webp",
+     "thumb": "packs/mystery/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/20586236/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-04",
+     "title": "Puffin",
+     "by": "X1ntao ZHOU",
+     "n": 48,
+     "img": "packs/mystery/04.webp",
+     "hero": "packs/mystery/h/04.webp",
+     "thumb": "packs/mystery/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/32209497/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-05",
+     "title": "Squirrel",
+     "by": "Chris F",
+     "n": 64,
+     "img": "packs/mystery/05.webp",
+     "hero": "packs/mystery/h/05.webp",
+     "thumb": "packs/mystery/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/11998653/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-06",
+     "title": "Koala",
+     "by": "Eclipse Chasers",
+     "n": 64,
+     "img": "packs/mystery/06.webp",
+     "hero": "packs/mystery/h/06.webp",
+     "thumb": "packs/mystery/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/18440574/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-07",
+     "title": "Fennec Fox",
+     "by": "Yusheng ALF",
+     "n": 64,
+     "img": "packs/mystery/07.webp",
+     "hero": "packs/mystery/h/07.webp",
+     "thumb": "packs/mystery/t/07.webp",
+     "pexels": "https://www.pexels.com/photo/13857601/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "mystery-08",
+     "title": "Pond Frog",
+     "by": "Jelena Kazak",
+     "n": 96,
+     "img": "packs/mystery/08.webp",
+     "hero": "packs/mystery/h/08.webp",
+     "thumb": "packs/mystery/t/08.webp",
+     "pexels": "https://www.pexels.com/photo/39520290/",
+     "added": "2026-11-29"
+    }
+   ],
+   "mystery": true
   }
- ],
- "levels": {}
+ ]
 }
