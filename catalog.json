@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "packs": [
   {
    "id": "colours",
@@ -728,6 +728,96 @@
     }
    ],
    "added": "2026-11-29"
+  }
+ ],
+ "levels": [
+  {
+   "title": "Yarn Basket",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/8931780/",
+   "img": "levels/L31.webp",
+   "hero": "levels/h/L31.webp",
+   "thumb": "levels/t/L31.webp"
+  },
+  {
+   "title": "Frosty River",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/8956199/",
+   "img": "levels/L32.webp",
+   "hero": "levels/h/L32.webp",
+   "thumb": "levels/t/L32.webp"
+  },
+  {
+   "title": "Autumn Leaves",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/29429363/",
+   "img": "levels/L33.webp",
+   "hero": "levels/h/L33.webp",
+   "thumb": "levels/t/L33.webp"
+  },
+  {
+   "title": "Pink Lotus",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/33059564/",
+   "img": "levels/L34.webp",
+   "hero": "levels/h/L34.webp",
+   "thumb": "levels/t/L34.webp"
+  },
+  {
+   "title": "Flamingo Pattern",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/1239385/",
+   "img": "levels/L35.webp",
+   "hero": "levels/h/L35.webp",
+   "thumb": "levels/t/L35.webp"
+  },
+  {
+   "title": "Orchid Branch",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/21528800/",
+   "img": "levels/L36.webp",
+   "hero": "levels/h/L36.webp",
+   "thumb": "levels/t/L36.webp"
+  },
+  {
+   "title": "Harbour Morning",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/14639071/",
+   "img": "levels/L37.webp",
+   "hero": "levels/h/L37.webp",
+   "thumb": "levels/t/L37.webp"
+  },
+  {
+   "title": "Blueberry Tart",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/32695950/",
+   "img": "levels/L38.webp",
+   "hero": "levels/h/L38.webp",
+   "thumb": "levels/t/L38.webp"
+  },
+  {
+   "title": "Rainbow over the Trees",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/37586929/",
+   "img": "levels/L39.webp",
+   "hero": "levels/h/L39.webp",
+   "thumb": "levels/t/L39.webp"
+  },
+  {
+   "title": "Citrus Slices",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/12007736/",
+   "img": "levels/L40.webp",
+   "hero": "levels/h/L40.webp",
+   "thumb": "levels/t/L40.webp"
+  },
+  {
+   "title": "Pastel Paper",
+   "by": "Pexels",
+   "pexels": "https://www.pexels.com/photo/8559014/",
+   "img": "levels/L41.webp",
+   "hero": "levels/h/L41.webp",
+   "thumb": "levels/t/L41.webp"
   }
  ]
 }
