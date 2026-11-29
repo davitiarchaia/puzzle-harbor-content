@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "packs": [
+  {
+   "id": "flowers",
+   "title": "Flowers & Gardens",
+   "puzzles": [
+    {
+     "id": "flowers-01",
+     "title": "Blush Roses",
+     "by": "Diana ✨",
+     "n": 32,
+     "img": "packs/flowers/01.webp",
+     "hero": "packs/flowers/h/01.webp",
+     "thumb": "packs/flowers/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/25811335/"
+    },
+    {
+     "id": "flowers-02",
+     "title": "Wisteria Cascade",
+     "by": "Teresa Wang",
+     "n": 48,
+     "img": "packs/flowers/02.webp",
+     "hero": "packs/flowers/h/02.webp",
+     "thumb": "packs/flowers/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/34230300/"
+    },
+    {
+     "id": "flowers-03",
+     "title": "Bougainvillea",
+     "by": "Tanmoy Pal",
+     "n": 32,
+     "img": "packs/flowers/03.webp",
+     "hero": "packs/flowers/h/03.webp",
+     "thumb": "packs/flowers/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/9477814/"
+    },
+    {
+     "id": "flowers-04",
+     "title": "Zinnia Garden",
+     "by": "Duy Le Duc",
+     "n": 64,
+     "img": "packs/flowers/04.webp",
+     "hero": "packs/flowers/h/04.webp",
+     "thumb": "packs/flowers/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/23615938/"
+    },
+    {
+     "id": "flowers-05",
+     "title": "Tulip Parade",
+     "by": "Andrey Altergott",
+     "n": 96,
+     "img": "packs/flowers/05.webp",
+     "hero": "packs/flowers/h/05.webp",
+     "thumb": "packs/flowers/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/6739738/"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Wild & Colourful",
+   "puzzles": [
+    {
+     "id": "animals-01",
+     "title": "Flamingo",
+     "by": "Daniel Lengies",
+     "n": 32,
+     "img": "packs/animals/01.webp",
+     "hero": "packs/animals/h/01.webp",
+     "thumb": "packs/animals/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/17992964/"
+    },
+    {
+     "id": "animals-02",
+     "title": "Rainbow Lorikeets",
+     "by": "Mohamed Abdelnabey",
+     "n": 48,
+     "img": "packs/animals/02.webp",
+     "hero": "packs/animals/h/02.webp",
+     "thumb": "packs/animals/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/28775402/"
+    },
+    {
+     "id": "animals-03",
+     "title": "Golden Butterfly",
+     "by": "Erik Karits",
+     "n": 32,
+     "img": "packs/animals/03.webp",
+     "hero": "packs/animals/h/03.webp",
+     "thumb": "packs/animals/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/31593781/"
+    },
+    {
+     "id": "animals-04",
+     "title": "Hummingbird",
+     "by": "Veronika Andrews",
+     "n": 64,
+     "img": "packs/animals/04.webp",
+     "hero": "packs/animals/h/04.webp",
+     "thumb": "packs/animals/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/38840708/"
+    },
+    {
+     "id": "animals-05",
+     "title": "Red Fox Meadow",
+     "by": "Quirin Schmid",
+     "n": 64,
+     "img": "packs/animals/05.webp",
+     "hero": "packs/animals/h/05.webp",
+     "thumb": "packs/animals/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/39890858/"
+    },
+    {
+     "id": "animals-06",
+     "title": "Ladybug on Petals",
+     "by": "Manish Sharma",
+     "n": 48,
+     "img": "packs/animals/06.webp",
+     "hero": "packs/animals/h/06.webp",
+     "thumb": "packs/animals/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/31140879/"
+    },
+    {
+     "id": "animals-07",
+     "title": "Reef Fish",
+     "by": "wewe yang",
+     "n": 128,
+     "img": "packs/animals/07.webp",
+     "hero": "packs/animals/h/07.webp",
+     "thumb": "packs/animals/t/07.webp",
+     "pexels": "https://www.pexels.com/photo/6181119/"
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "title": "Colourful Places",
+   "puzzles": [
+    {
+     "id": "places-01",
+     "title": "Rainbow Steps",
+     "by": "George Becker",
+     "n": 32,
+     "img": "packs/places/01.webp",
+     "hero": "packs/places/h/01.webp",
+     "thumb": "packs/places/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/122480/"
+    },
+    {
+     "id": "places-02",
+     "title": "Painted Townhouses",
+     "by": "Mehmet Turgut Kirkgoz",
+     "n": 64,
+     "img": "packs/places/02.webp",
+     "hero": "packs/places/h/02.webp",
+     "thumb": "packs/places/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/17568629/"
+    },
+    {
+     "id": "places-03",
+     "title": "Island Cliffs",
+     "by": "Jeff Stapleton",
+     "n": 64,
+     "img": "packs/places/03.webp",
+     "hero": "packs/places/h/03.webp",
+     "thumb": "packs/places/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/5792915/"
+    },
+    {
+     "id": "places-04",
+     "title": "Red Lanterns",
+     "by": "浪 郭",
+     "n": 48,
+     "img": "packs/places/04.webp",
+     "hero": "packs/places/h/04.webp",
+     "thumb": "packs/places/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/31108476/"
+    },
+    {
+     "id": "places-05",
+     "title": "Harbour Boats",
+     "by": "hartono subagio",
+     "n": 96,
+     "img": "packs/places/05.webp",
+     "hero": "packs/places/h/05.webp",
+     "thumb": "packs/places/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/38102883/"
+    },
+    {
+     "id": "places-06",
+     "title": "Lighthouse Dunes",
+     "by": "op23",
+     "n": 48,
+     "img": "packs/places/06.webp",
+     "hero": "packs/places/h/06.webp",
+     "thumb": "packs/places/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/12323407/"
+    }
+   ]
+  }
+ ],
+ "levels": {}
+}
