@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "packs": [
   {
    "id": "colours",
@@ -608,6 +608,126 @@
     }
    ],
    "mystery": true
+  }
+ ],
+ "premium": [
+  {
+   "id": "premium",
+   "title": "Premium Gallery",
+   "premium": true,
+   "puzzles": [
+    {
+     "id": "premium-01",
+     "title": "Paint in Water",
+     "by": "Pexels",
+     "n": 64,
+     "img": "packs/premium/01.webp",
+     "hero": "packs/premium/h/01.webp",
+     "thumb": "packs/premium/t/01.webp",
+     "pexels": "https://www.pexels.com/photo/36251119/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-02",
+     "title": "Four Scoops",
+     "by": "Pexels",
+     "n": 64,
+     "img": "packs/premium/02.webp",
+     "hero": "packs/premium/h/02.webp",
+     "thumb": "packs/premium/t/02.webp",
+     "pexels": "https://www.pexels.com/photo/8093182/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-03",
+     "title": "Dahlia Glow",
+     "by": "Pexels",
+     "n": 96,
+     "img": "packs/premium/03.webp",
+     "hero": "packs/premium/h/03.webp",
+     "thumb": "packs/premium/t/03.webp",
+     "pexels": "https://www.pexels.com/photo/33493235/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-04",
+     "title": "Reef of Fish",
+     "by": "Pexels",
+     "n": 128,
+     "img": "packs/premium/04.webp",
+     "hero": "packs/premium/h/04.webp",
+     "thumb": "packs/premium/t/04.webp",
+     "pexels": "https://www.pexels.com/photo/8365225/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-05",
+     "title": "Tea Hills",
+     "by": "Pexels",
+     "n": 96,
+     "img": "packs/premium/05.webp",
+     "hero": "packs/premium/h/05.webp",
+     "thumb": "packs/premium/t/05.webp",
+     "pexels": "https://www.pexels.com/photo/37479628/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-06",
+     "title": "Northern Lights",
+     "by": "Pexels",
+     "n": 64,
+     "img": "packs/premium/06.webp",
+     "hero": "packs/premium/h/06.webp",
+     "thumb": "packs/premium/t/06.webp",
+     "pexels": "https://www.pexels.com/photo/28237726/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-07",
+     "title": "Mountain Lake",
+     "by": "Pexels",
+     "n": 96,
+     "img": "packs/premium/07.webp",
+     "hero": "packs/premium/h/07.webp",
+     "thumb": "packs/premium/t/07.webp",
+     "pexels": "https://www.pexels.com/photo/41238366/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-08",
+     "title": "Paper Lanterns",
+     "by": "Pexels",
+     "n": 128,
+     "img": "packs/premium/08.webp",
+     "hero": "packs/premium/h/08.webp",
+     "thumb": "packs/premium/t/08.webp",
+     "pexels": "https://www.pexels.com/photo/36572430/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-09",
+     "title": "Golden Koi",
+     "by": "Pexels",
+     "n": 96,
+     "img": "packs/premium/09.webp",
+     "hero": "packs/premium/h/09.webp",
+     "thumb": "packs/premium/t/09.webp",
+     "pexels": "https://www.pexels.com/photo/28930013/",
+     "added": "2026-11-29"
+    },
+    {
+     "id": "premium-10",
+     "title": "Glass Garden",
+     "by": "Pexels",
+     "n": 128,
+     "img": "packs/premium/10.webp",
+     "hero": "packs/premium/h/10.webp",
+     "thumb": "packs/premium/t/10.webp",
+     "pexels": "https://www.pexels.com/photo/9989659/",
+     "added": "2026-11-29"
+    }
+   ],
+   "added": "2026-11-29"
   }
  ]
 }
