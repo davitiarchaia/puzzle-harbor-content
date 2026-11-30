@@ -1136,7 +1136,8 @@ lv5:'flowers hydrangea blue',lv6:'places harbour houses water town',lv7:'birds a
 lv10:'birds animals kingfisher',lv11:'sky balloons morning',lv12:'flowers lavender fields purple',lv13:'food sweets marzipan market',lv14:'sky rainbow nature valley',
 lv15:'animals butterfly insects flowers garden',lv16:'places canal water city',lv17:'water sea coral fish reef animals',lv18:'autumn leaves maple trees',lv19:'animals butterfly insects blue',
 lv20:'flowers poppies fields meadow',lv21:'places village houses hills',lv22:'food candy sweets colours',lv23:'flowers cherry blossom spring water japan',lv24:'autumn trees aerial forest',
-lv25:'birds animals peacock feathers colours',lv26:'nature plants succulents cactus',lv27:'food spices market colours',lv28:'water sea bay aerial',lv29:'flowers meadow fields wildflowers'};
+lv25:'birds animals peacock feathers colours',lv26:'nature plants succulents cactus',lv27:'food spices market colours',lv28:'water sea bay aerial',lv29:'flowers meadow fields wildflowers',
+lv30:'colours yarn wool basket',lv31:'nature winter snow river forest trees water',lv32:'autumn leaves nature trees',lv33:'flowers lotus pink water',lv34:'birds animals flamingo pattern colours',lv35:'flowers orchid',lv36:'places harbour boats water sea',lv37:'food blueberry tart sweets',lv38:'sky rainbow trees nature',lv39:'food citrus fruit colours',lv40:'colours paper pastel abstract'};
 const CAT_OF={animals:['animals','birds','fish','butterfly','insects'],birds:['birds'],flowers:['flowers'],nature:['nature','forest','mountains','lake','trees'],water:['water','sea','beach','lake','river'],
   sky:['sky','balloons','rainbow','aurora','sunset'],autumn:['autumn','leaves'],food:['food','sweets','candy'],colours:['colours','rainbow','abstract'],places:['places','city','village','houses','harbour']};
 const catName=c=>(t('catN')||{})[c]||c;
@@ -1443,7 +1444,7 @@ cv.addEventListener('pointermove',e=>{
   if(trayT&&trayT.pid===e.pointerId){
     const along=L.horiz?x-trayT.sx:y-trayT.sy,perp=L.horiz?y-trayT.sy:x-trayT.sx;
     if(trayT.mode==='pending'){
-      if(trayT.k>=0&&Math.abs(perp)>12&&Math.abs(perp)>Math.abs(along)*1.1){startDragFromTray(trayT.k,x,y);return;}
+      if(trayT.k>=0&&Math.abs(perp)>10&&Math.abs(perp)>Math.abs(along)*.75){startDragFromTray(trayT.k,x,y);return;}
       if(Math.abs(along)>8)trayT.mode='scroll';
     }
     if(trayT.mode==='scroll'){const now=performance.now(),a=L.horiz?x:y;trayT.vel=(trayT.la-a)/Math.max(1,now-trayT.lt);trayT.la=a;trayT.lt=now;
@@ -1628,7 +1629,7 @@ try{const App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugi
     for(const o of ['#adOv','#askOv','#likedOv','#shopOv','#settings','#photoOv','#calOv','#rewOv'])if(!$(o).classList.contains('hide')){$(o).classList.add('hide');return;}
     if(G.active||!$('#done').classList.contains('hide')){saveGame();showHome();}
     else if(!$('#pack').classList.contains('hide')||!$('#browse').classList.contains('hide'))showHome();else App.exitApp();});}catch(_){}
-window.__G=G;window.__L=L;window.__dbg={prog:()=>prog,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
+window.__G=G;window.__L=L;window.__V=V;window.__dbg={slotPos,visTray,prog:()=>prog,prefs:()=>prefs,setTab,showHome,playDaily,playItem,packItem,openPremium,openLiked,openBrowse:typeof openBrowse!=="undefined"?openBrowse:null,saveGame,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
 applyBg();applyLang();credits();checkIn();myCode();initBilling();buildHome();
 // existing players skip the first-run question; brand-new players meet Lia first
 if(!prefs.exp&&(Object.keys(prog.done).length||Object.keys(prog.packs).length)){prefs.exp='pro';prefs.tutDone=1;prefs.tourDone=1;savePrefs();}
