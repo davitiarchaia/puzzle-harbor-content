@@ -295,6 +295,43 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 #adOv{z-index:8;flex-direction:column;gap:12px;background:rgba(0,0,0,.88)}
 #adOv b{font-size:22px}#adOv .n{font-size:44px;font-weight:800;color:var(--accent)}
 #askOv{z-index:7}
+/* bottom tab bar */
+#home{padding-bottom:calc(92px + var(--sb))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-around;padding:8px calc(8px + var(--sr)) calc(8px + var(--sb)) calc(8px + var(--sl));background:rgba(12,20,36,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar button{position:relative;flex:1;max-width:120px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:4px 0;cursor:pointer}
+.tabbar button svg.i{width:24px;height:24px}
+.tabbar button.on{color:var(--accent)}
+.tabbar button .lk{position:absolute;top:0;right:calc(50% - 22px);width:14px;height:14px;display:none}
+.tabbar button.locked{opacity:.5}.tabbar button.locked .lk{display:block}
+.row2.one{grid-template-columns:minmax(0,1fr)}
+.tabp.hide{display:none}
+/* guide (Lia) */
+#guide{position:fixed;inset:0;z-index:9;pointer-events:none}
+#guide.block{pointer-events:auto;background:rgba(6,10,20,.35)}
+#guide.block.spot{background:none}
+.gspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(6,10,20,.6),0 0 0 3px rgba(255,214,140,.9),0 0 24px rgba(255,214,140,.8);transition:all .35s ease;pointer-events:none}
+.gbox{position:fixed;left:calc(12px + var(--sl));right:calc(12px + var(--sr));display:flex;align-items:flex-end;gap:6px;pointer-events:auto;max-width:520px;margin:0 auto;transition:top .3s,bottom .3s;animation:gin .45s cubic-bezier(.2,1.3,.4,1)}
+.gbox.bot{bottom:calc(96px + var(--sb))}.gbox.top{top:calc(70px + var(--st))}.gbox.mid{top:30%}
+.gface{flex:none;width:92px;height:105px}.gface svg{width:100%;height:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.gbub{position:relative;flex:1;background:#fffaf1;color:#2b2a35;border-radius:18px;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:16px}
+.gbub::before{content:"";position:absolute;left:-8px;bottom:22px;border:9px solid transparent;border-right-color:#fffaf1;border-left:0}
+.gname{font-weight:800;font-size:12px;color:#d0884a;letter-spacing:.5px}
+.gtxt{font-size:15px;line-height:1.4;margin-top:2px}
+.gbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.gbtns button{border:0;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;background:#ece3d4;color:#4a4458}
+.gbtns button.pri{background:#ffc978;color:#2a2014}
+.gbtns button.big{flex:1;padding:11px 10px}
+@keyframes gin{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
+.lia .lia-bob{animation:liabob 3.2s ease-in-out infinite;transform-origin:70px 140px}
+.lia .lia-eyes{animation:liablink 4.6s infinite;transform-origin:70px 78px}
+.lia .lia-arm{animation:liawave 1.6s ease-in-out infinite;transform-origin:100px 128px}
+@keyframes liabob{50%{transform:translateY(-3px)}}
+@keyframes liablink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes liawave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.ghand{position:fixed;width:0;height:0;pointer-events:none;z-index:10}
+.ghand i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,250,235,.85);box-shadow:0 0 0 6px rgba(255,214,140,.35),0 4px 14px rgba(0,0,0,.4)}
+.ghand.go{animation:handmove 2.4s ease-in-out infinite}
+@keyframes handmove{0%{transform:translate(var(--x0),var(--y0)) scale(1);opacity:0}10%{opacity:1;transform:translate(var(--x0),var(--y0)) scale(.85)}70%{transform:translate(var(--x1),var(--y1)) scale(.85);opacity:1}85%{transform:translate(var(--x1),var(--y1)) scale(1);opacity:.9}100%{transform:translate(var(--x1),var(--y1)) scale(1);opacity:0}}
 #celeb{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 #celeb::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,226,160,.22),rgba(10,16,28,0) 65%);opacity:0}
 #celeb.go::before{animation:cglow 3.2s ease-in-out forwards}
@@ -333,6 +370,8 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 </svg>
 
@@ -346,8 +385,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
         <button class="icon" id="hSet" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
       </div>
     </div>
-    <label class="srch" id="hSrch"><svg class="i"><use href="#i-search"/></svg><input id="hSearch" type="search" autocomplete="off" enterkeyhint="search"></label>
-    <div class="cats" id="catRow"></div>
+    <div class="tabp" data-tab="home">
     <div class="hero" id="hero">
       <div class="deck" id="deck"></div>
       <button class="likesBtn" id="likesBtn" aria-label="Liked puzzles"><svg class="i"><use href="#i-heart"/></svg><span id="likesN">0</span></button>
@@ -356,18 +394,91 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
     <div class="row2">
       <div class="dcard" id="daily"><img id="dailyImg" alt=""><div class="tx"><div class="k" data-i="daily"></div><div class="tt2" id="dailyTt"></div><div class="mm" id="dailyMeta"></div></div>
         <div class="dbtns"><button class="go" id="dailyBtn" data-i="play"></button><button class="icon sm" id="calBtn" aria-label="Daily collection"><svg class="i"><use href="#i-cal"/></svg></button></div></div>
-      <label class="dcard"><div class="ph-ic"><svg class="i"><use href="#i-cam"/></svg></div><div class="tx"><div class="k" data-i="yourPhoto"></div><div class="tt2" data-i="makePuzzle"></div><div class="mm" data-i="fromGallery"></div></div><input type="file" accept="image/*" id="photoFile"></label>
       <button class="dcard wk" id="wkCard"><div class="ph-ic"><svg class="i"><use href="#i-chest"/></svg></div><div class="tx"><div class="k" data-i="weekly"></div><div class="tt2" id="wkT"></div><div class="bar2"><i id="wkBar"></i></div></div></button>
     </div>
+    <div class="lvhead"><h2 data-i="levels"></h2><div class="lvnav hide" id="lvNav"><button class="icon sm" id="lvPrev" aria-label="Previous levels"><svg class="i"><use href="#i-back"/></svg></button><b id="lvRange"></b><button class="icon sm flip" id="lvNext" aria-label="Next levels"><svg class="i"><use href="#i-back"/></svg></button></div></div>
+    <div class="lvic" id="levels"></div>
+    <div class="m hide" id="lvSoon" style="margin-top:12px;text-align:center"></div>
+    </div>
+    <div class="tabp hide" data-tab="lib">
+    <label class="srch" id="hSrch"><svg class="i"><use href="#i-search"/></svg><input id="hSearch" type="search" autocomplete="off" enterkeyhint="search"></label>
+    <div class="cats" id="catRow"></div>
     <div id="mysSec" class="hide"><h2 data-i="mysteryRow"></h2><div class="packs" id="mysRow"></div></div>
-    <div id="mineSec" class="hide"><h2 data-i="myPuzzles"></h2><div class="packs" id="mine"></div></div>
     <div id="newSec" class="hide"><h2 data-i="newWeek"></h2><div class="packs" id="newRow"></div></div>
     <div id="premSec" class="hide"><h2><span data-i="premRow"></span><span class="sm" id="premKeys"></span></h2><div class="packs" id="premRow"></div></div>
     <h2 data-i="packs"></h2>
     <div class="packs" id="packs"></div>
-    <div class="lvhead"><h2 data-i="levels"></h2><div class="lvnav hide" id="lvNav"><button class="icon sm" id="lvPrev" aria-label="Previous levels"><svg class="i"><use href="#i-back"/></svg></button><b id="lvRange"></b><button class="icon sm flip" id="lvNext" aria-label="Next levels"><svg class="i"><use href="#i-back"/></svg></button></div></div>
-    <div class="lvic" id="levels"></div>
-    <div class="m hide" id="lvSoon" style="margin-top:12px;text-align:center"></div>
+    </div>
+    <div class="tabp hide" data-tab="mine">
+    <div class="row2 one">
+      <label class="dcard"><div class="ph-ic"><svg class="i"><use href="#i-cam"/></svg></div><div class="tx"><div class="k" data-i="yourPhoto"></div><div class="tt2" data-i="makePuzzle"></div><div class="mm" data-i="fromGallery"></div></div><input type="file" accept="image/*" id="photoFile"></label>
+    </div>
+    <div id="mineSec" class="hide"><h2 data-i="myPuzzles"></h2><div class="packs" id="mine"></div></div>
+    <h2 data-i="liked"></h2>
+    <div class="m hide" id="likedTabE" data-i="likedEmpty"></div>
+    <div class="levels" id="likedTab"></div>
+    </div>
+  </div>
+  <nav class="tabbar" id="tabbar">
+    <button data-t="home" class="on"><svg class="i"><use href="#i-home"/></svg><span data-i="tabHome"></span></button>
+    <button data-t="lib"><svg class="i"><use href="#i-grid"/></svg><span data-i="tabLib"></span><svg class="i lk"><use href="#i-lock"/></svg></button>
+    <button data-t="mine"><svg class="i"><use href="#i-heart"/></svg><span data-i="tabMine"></span></button>
+    <button data-t="shop"><svg class="i"><use href="#i-bag"/></svg><span data-i="tabShop"></span><svg class="i lk"><use href="#i-lock"/></svg></button>
+  </nav>
+</div>
+
+<div id="guide" class="hide">
+  <div class="gspot hide" id="gSpot"></div>
+  <div class="ghand hide" id="gHand"><i></i></div>
+  <div class="gbox" id="gBox">
+    <div class="gface"><svg viewBox="0 0 140 160" class="lia" aria-hidden="true">
+  <defs>
+    <linearGradient id="lhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a2e"/><stop offset="1" stop-color="#3b2420"/></linearGradient>
+    <linearGradient id="lskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7d4"/><stop offset="1" stop-color="#ffd6bd"/></linearGradient>
+    <radialGradient id="leye" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#4a5fa8"/><stop offset=".7" stop-color="#26306a"/><stop offset="1" stop-color="#1a2050"/></radialGradient>
+    <clipPath id="lbody"><path d="M38 160 Q38 118 70 114 Q102 118 102 160 Z"/></clipPath>
+  </defs>
+  <g class="lia-bob">
+    <!-- back hair -->
+    <path d="M22 70 Q18 120 36 132 L104 132 Q122 120 118 70 Q114 22 70 20 Q26 22 22 70Z" fill="url(#lhair)"/>
+    <!-- buns -->
+    <circle cx="30" cy="30" r="15" fill="url(#lhair)"/><circle cx="110" cy="30" r="15" fill="url(#lhair)"/>
+    <circle cx="27" cy="26" r="4" fill="#7a5244" opacity=".6"/><circle cx="107" cy="26" r="4" fill="#7a5244" opacity=".6"/>
+    <!-- body: sailor top -->
+    <g clip-path="url(#lbody)">
+      <rect x="30" y="110" width="80" height="60" fill="#f7f4ee"/>
+      <rect x="30" y="134" width="80" height="5" fill="#2e4a86"/><rect x="30" y="146" width="80" height="5" fill="#2e4a86"/>
+      <path d="M44 116 L70 140 L96 116 L102 124 L70 150 L38 124Z" fill="#2e4a86"/>
+      <path d="M64 136 L70 146 L76 136 L70 141Z" fill="#ff9a8a"/>
+    </g>
+    <!-- neck -->
+    <rect x="62" y="104" width="16" height="12" rx="5" fill="#ffd6bd"/>
+    <!-- face -->
+    <ellipse cx="70" cy="72" rx="40" ry="38" fill="url(#lskin)"/>
+    <!-- bangs -->
+    <path d="M30 70 Q30 30 70 30 Q110 30 110 70 Q104 52 92 46 Q90 58 78 60 Q80 50 72 44 Q66 56 52 58 Q56 50 54 44 Q38 52 30 70Z" fill="url(#lhair)"/>
+    <!-- side locks -->
+    <path d="M31 66 Q26 92 34 104 Q38 90 37 70Z" fill="url(#lhair)"/><path d="M109 66 Q114 92 106 104 Q102 90 103 70Z" fill="url(#lhair)"/>
+    <!-- star clip -->
+    <path d="M96 40 l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#ffd27a" stroke="#e8a94a" stroke-width="1"/>
+    <!-- eyes -->
+    <g class="lia-eyes">
+      <ellipse cx="53" cy="78" rx="8" ry="10" fill="url(#leye)"/><ellipse cx="87" cy="78" rx="8" ry="10" fill="url(#leye)"/>
+      <circle cx="50" cy="74" r="3.2" fill="#fff"/><circle cx="84" cy="74" r="3.2" fill="#fff"/>
+      <circle cx="56" cy="82" r="1.6" fill="#fff" opacity=".8"/><circle cx="90" cy="82" r="1.6" fill="#fff" opacity=".8"/>
+    </g>
+    <path d="M44 66 Q52 62 60 66" stroke="#4a2e26" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M80 66 Q88 62 96 66" stroke="#4a2e26" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- blush + mouth -->
+    <ellipse cx="44" cy="92" rx="7" ry="4" fill="#ff9fa0" opacity=".55"/><ellipse cx="96" cy="92" rx="7" ry="4" fill="#ff9fa0" opacity=".55"/>
+    <path d="M63 94 Q70 101 77 94" stroke="#a8504a" stroke-width="2.4" fill="#e8706a" stroke-linecap="round"/>
+    <!-- waving arm -->
+    <g class="lia-arm"><path d="M100 128 Q114 118 118 100" stroke="#f7f4ee" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="119" cy="96" r="7.5" fill="#ffd6bd"/></g>
+  </g>
+</svg>
+</div>
+    <div class="gbub"><div class="gname" data-i="liaName">Lia</div><div class="gtxt" id="gTxt"></div><div class="gbtns" id="gBtns"></div></div>
   </div>
 </div>
 
@@ -506,6 +617,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
         <button data-v="black" aria-label="Black" style="background:#000"></button></div></div>
       <div class="tg col"><button class="btn wide" id="sAds"></button></div>
       <div class="tg"><span data-i="resetProgress"></span> <button class="btn" id="sReset" style="padding:8px 14px;font-size:14px" data-i="reset"></button></div>
+      <div class="tg col"><button class="btn wide" id="sHow" data-i="howTo"></button></div>
       <details class="cr" style="margin-top:12px"><summary data-i="credits"></summary><div class="credits" id="credits"></div></details>
       <div class="row"><button class="btn pri" id="sClose" data-i="done"></button></div>
     </div>
@@ -625,6 +737,65 @@ function buildRewards(){
   $('#rwBtn').textContent=cl?t('close'):t('claim');
 }
 function openRewards(){buildRewards();$('#rewOv').classList.remove('hide');}
+/* ---------- Lia, the guide: first-run question, tutorial, tour, tips ---------- */
+prefs.seen=prefs.seen||{};
+const gOpen=()=>!$('#guide').classList.contains('hide');
+function gHide(){const g=$('#guide');g.classList.add('hide');g.classList.remove('block','spot');$('#gSpot').classList.add('hide');$('#gHand').classList.add('hide');$('#gHand').classList.remove('go');}
+function gSay(o){
+  const g=$('#guide'),box=$('#gBox');g.classList.remove('hide');g.classList.toggle('block',o.block!==false);
+  $('#gTxt').textContent=o.text;const bb=$('#gBtns');bb.innerHTML='';
+  for(const [lab,fn,cls] of (o.btns||[])){const b=document.createElement('button');b.textContent=lab;if(cls)b.className=cls;b.onclick=e=>{e.stopPropagation();fn&&fn();};bb.appendChild(b);}
+  box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  const sp=$('#gSpot');sp.classList.add('hide');g.classList.remove('spot');
+  const place=()=>{let pos=o.pos||'bot';
+    if(o.target){const el=typeof o.target==='string'?$(o.target):o.target;if(el&&el.offsetParent!==null){const r=el.getBoundingClientRect(),pd=6;
+      Object.assign(sp.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+2*pd+'px',height:r.height+2*pd+'px'});sp.classList.remove('hide');g.classList.add('spot');
+      if(!o.pos)pos=(r.top+r.height/2)>innerHeight*.5?'top':'bot';}}
+    box.className='gbox '+pos;};
+  if(o.target){const el=typeof o.target==='string'?$(o.target):o.target;if(el&&el.scrollIntoView&&!o.noScroll){el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(place,380);}else place();}else place();
+}
+function runSteps(steps,done){let i=0;const end=()=>{gHide();done&&done();};
+  const nx=()=>{if(i>=steps.length){end();return;}const st=steps[i++],last=i>=steps.length;
+    gSay(Object.assign({},st,{btns:[...(last?[]:[[t('skip'),end]]),[last?t('gotIt'):t('next'),nx,'pri']]}));};nx();}
+function unlocks(){const pro=prefs.exp!=='new',d=Object.keys(prog.done).length;return {weekly:pro||d>=1,lib:pro||d>=3,shop:pro||d>=5,d};}
+function firstRun(){
+  gSay({text:t('askExp'),pos:'mid',btns:[[t('expPro'),()=>{prefs.exp='pro';savePrefs();gHide();buildHome();quickMap();},'big'],[t('expNew'),()=>{prefs.exp='new';savePrefs();gHide();buildHome();playLevel(0);},'pri big']]});}
+function quickMap(){setTab('home');runSteps([{target:'#hero',text:t('q1')},{target:'#daily',text:t('q2')},{target:'#tabbar',text:t('q3'),noScroll:true}],()=>{prefs.tourDone=1;savePrefs();});}
+function homeTour(){setTab('home');runSteps([{target:'#hero',text:t('h1')},{target:'#daily',text:t('h2')},{target:'#tabbar',text:t('h3'),noScroll:true}],()=>{prefs.tourDone=1;savePrefs();});}
+function tutStart(){if(!G.active||G.done)return;G.tut=1;
+  gSay({text:t('g1'),pos:'top',block:false,btns:[[t('skip'),()=>{G.tut=0;prefs.tutDone=1;savePrefs();gHide();}]]});
+  // moving dot: from the first piece in the tray to where it belongs
+  const v=visTray();if(!v.length)return;const p=G.pieces[v[0]],s0=slotPos(0),h=$('#gHand');
+  const lift=Math.max(L.pw*.5,26/V.z),x0=s0.x+L.slot/2,y0=s0.y+L.slot/2,x1=V.ox+V.z*(L.bx+(p.c+.5)*L.pw),y1=V.oy+V.z*(L.by+(p.r+.5)*L.pw+lift); // a picked piece floats above the finger
+  h.style.left='0px';h.style.top='0px';h.style.setProperty('--x0',x0+'px');h.style.setProperty('--y0',y0+'px');h.style.setProperty('--x1',x1+'px');h.style.setProperty('--y1',y1+'px');
+  h.classList.remove('hide');h.classList.add('go');}
+function tutNext(){$('#gHand').classList.add('hide');
+  runSteps([{target:'#gEdge',text:t('g2'),noScroll:true},{target:'#gPeek',text:t('g3'),noScroll:true},{target:'#gHint',text:t('g4'),noScroll:true},{text:t('g5'),pos:'top'}],()=>{prefs.tutDone=1;savePrefs();G.tut=0;});}
+// after the first puzzle: the home tour, then one "new section open" note at a time
+function homeGuide(){
+  if(gOpen()||!prefs.exp)return false;
+  if(prefs.exp==='new'&&prefs.tutDone&&!prefs.tourDone&&prog.done[0]){setTimeout(homeTour,600);return true;}
+  if(prefs.exp==='new'&&prefs.tourDone){const u=unlocks();
+    for(const [k,tg,tx] of [['weekly','#wkCard','unlockWeekly'],['lib','#tabbar [data-t="lib"]','unlockLib'],['shop','#tabbar [data-t="shop"]','unlockShop']])
+      if(u[k]&&!prefs.seen[k]){prefs.seen[k]=1;savePrefs();setTimeout(()=>runSteps([{target:tg,text:t(tx),noScroll:k!=='weekly'}]),600);return true;}}
+  if(prefs.tourDone&&prog.keys>0&&!prefs.tipKey&&unlocks().lib){prefs.tipKey=1;savePrefs();setTimeout(()=>runSteps([{target:'#tabbar [data-t="lib"]',text:t('tipKey'),noScroll:true}]),600);return true;}
+  return false;}
+// stuck for a minute → Lia points at the hint button (once)
+setInterval(()=>{if(G.active&&!G.done&&!G.tut&&prefs.tutDone&&!prefs.tipStuck&&!gOpen()&&performance.now()-(G.lastPlace||G.t0||0)>60000){
+  prefs.tipStuck=1;savePrefs();runSteps([{target:'#gHint',text:t('tipStuck'),noScroll:true}]);}},5000);
+/* ---------- tabs ---------- */
+let curTab='home';
+function setTab(tb){const u=unlocks();
+  if(tb==='lib'&&!u.lib){toast(t('lockedLib',3-u.d));return;}
+  if(tb==='shop'){if(!u.shop){toast(t('lockedShop',5-u.d));return;}openShop();return;}
+  curTab=tb;document.querySelectorAll('#home .tabp').forEach(p=>p.classList.toggle('hide',p.dataset.tab!==tb));
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===tb));
+  if(tb==='mine')buildMineTab();$('#home').scrollTop=0;}
+function syncTabs(){const u=unlocks();$('#tabbar [data-t="lib"]').classList.toggle('locked',!u.lib);$('#tabbar [data-t="shop"]').classList.toggle('locked',!u.shop);
+  $('#wkCard').classList.toggle('hide',!u.weekly);if((curTab==='lib'&&!u.lib))setTab('home');}
+function buildMineTab(){const g=$('#likedTab');g.innerHTML='';const L2=likedEntries();$('#likedTabE').classList.toggle('hide',!!L2.length);
+  for(const x of L2){const b=tile(x.thumb,`${t('pieces',x.n)}${likeLabel(x.id)?' · ♥ '+likeLabel(x.id):''}`,null,prog.packs[x.id]?'done':'');b.onclick=()=>x.play();g.appendChild(b);}}
+
 /* ---------- shop: Google Play Billing (cordova-plugin-purchase) with a free test mode ---------- */
 const BILLING_ON=false; // switch on after the products exist in Play Console and the purchase plugin is installed
 const isClub=()=>prog.club>Date.now();
@@ -897,7 +1068,7 @@ function buildHome(){
     if(!open){b.classList.add('plock');b.insertAdjacentHTML('beforeend','<div class="lkc"><svg class="i"><use href="#i-lock"/></svg></div>');}
     b.onclick=()=>openPremium(pk,p);pp.appendChild(b);}
   $('#premSec').classList.toggle('hide',!np);$('#premKeys').textContent=prog.gallery||isClub()?'':'· '+t('keysN',prog.keys);buildWeek();
-  syncHints();
+  syncHints();syncTabs();if(curTab==='mine')buildMineTab();
   // new this week
   const nr=$('#newRow');nr.innerHTML='';let nn=0;
   if(Lib.cat){const wk=Date.now()-7*864e5;
@@ -996,7 +1167,7 @@ function renderBrowse(){
     b.onclick=x.play;g.appendChild(b);}
 }
 function show(id){for(const s of ['#home','#pack','#browse','#game'])$(s).classList.toggle('hide',s!==id);$('#done').classList.add('hide');}
-function showHome(){G.active=false;show('#home');buildHome();}
+function showHome(){G.active=false;show('#home');buildHome();gHide();homeGuide();}
 
 /* ---------- daily collection calendar ---------- */
 let calM=new Date();calM.setDate(1);
@@ -1019,7 +1190,7 @@ $('#calNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);buildCal();};
 $('#calClose').onclick=()=>$('#calOv').classList.add('hide');
 
 /* ---------- starting puzzles ---------- */
-function playLevel(i){const l=LEVELS[i];playItem({key:'lv'+i,kind:'level',i,title:l.title,by:l.by,img:l.img,hero:l.hero,thumb:l.thumb,remote:l.remote,n:l.n,sub:`${t('level',i+1)} · ${t('pieces',l.n)} · ${diff(l.n)}`});}
+function playLevel(i){const l=LEVELS[i],first=i===0&&prefs.exp==='new'&&!prog.done[0],n=first?9:l.n;playItem({key:'lv'+i,kind:'level',i,title:l.title,by:l.by,img:l.img,hero:l.hero,thumb:l.thumb,remote:l.remote,n,sub:`${t('level',i+1)} · ${t('pieces',n)} · ${diff(n)}`});}
 function playDaily(dl){playItem({key:'daily-'+dl.date,kind:'daily',date:dl.date,title:dl.title,by:dl.by,img:dl.img,hero:dl.hero,thumb:dl.thumb,remote:dl.remote,n:dl.n,sub:`${t('dailyLbl')} · ${t('pieces',dl.n)}`});}
 async function playItem(it){
   $('#rewOv').classList.add('hide');syncHints();audioUnlock();$('#loading').classList.remove('hide');$('#loadMsg').textContent=it.remote?t('downloading'):t('preparing');
@@ -1056,7 +1227,8 @@ function startPuzzle(it,img){
   show('#game');
   G.wave=null;G.edgeWaved=G.pieces.every(q=>!q.edge||q.st===2);
   layout();renderPieces();clampTable();updateProg();req();
-  $('#loading').classList.add('hide');G.t0=performance.now();
+  $('#loading').classList.add('hide');G.t0=performance.now();G.lastPlace=G.t0;G.tut=0;
+  if(!prefs.tutDone&&prefs.exp&&G.pieces.every(p=>p.st===0))setTimeout(tutStart,800);
 }
 /* hint: glow one piece and the spot where it belongs */
 function giveHint(){
@@ -1349,6 +1521,8 @@ function clampTable(){let [x0,y0]=toWorld(L.play.x,L.play.y),[x1,y1]=toWorld(L.p
     if(wy1-wy0>y1-y0)dy=y0-wy0;else if(wy0<y0-L.pw*.3)dy=y0-L.pw*.3-wy0;else if(wy1>y1+L.pw*.3)dy=y1+L.pw*.3-wy1;
     if(dx||dy)for(const p of g){p.x+=dx/L.pw;p.y+=dy/L.pw;}}}
 function updateProg(){const n=G.pieces.filter(p=>p.st===2).length;$('#gProg').style.width=(100*n/G.pieces.length)+'%';
+  if(n>(G.nPlaced||0))G.lastPlace=performance.now();G.nPlaced=n;
+  if(G.tut===1&&n>=1){G.tut=2;setTimeout(tutNext,450);}
   // frame finished (all edge pieces placed) → one soft wave of light runs along it
   if(!G.edgeWaved&&G.pieces.every(q=>!q.edge||q.st===2)){G.edgeWaved=true;if(n<G.pieces.length)setTimeout(()=>lightWave(true),180);}}
 function lightWave(edgesOnly){let path=null;
@@ -1409,12 +1583,14 @@ $('#gMusic').onclick=()=>{prefs.music=!prefs.music;savePrefs();Audio.setMusic(pr
 let lastTap=0;cv.addEventListener('pointerup',e=>{const n=performance.now();if(n-lastTap<300&&V.z>1&&inPlay(e.clientX,e.clientY)&&!drag){V.z=1;V.ox=0;V.oy=0;renderPieces();req();}lastTap=n;});
 $('#dHome').onclick=showHome;
 $('#hGift').onclick=openRewards;
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$('#sHow').onclick=()=>{$('#settings').classList.add('hide');prefs.tutDone=0;prefs.tourDone=0;if(!prefs.exp)prefs.exp='pro';savePrefs();if(!G.active)homeTour();};
 $('#lvPrev').onclick=()=>{if(lvPage>0){lvPage--;buildHome();}};
 $('#lvNext').onclick=()=>{lvPage++;buildHome();};
 $('#hSearch').addEventListener('input',e=>{const q=e.target.value;if(q.trim()){e.target.value='';openBrowse(null,q);$('#brSearch').focus();}});
 $('#brSearch').addEventListener('input',e=>{BR.q=e.target.value;renderBrowse();});
 $('#brSearch').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
-$('#brBack').onclick=showHome;$('#likesBtn').onclick=openLiked;$('#likedClose').onclick=()=>$('#likedOv').classList.add('hide');$('#hHints').onclick=openShop;
+$('#brBack').onclick=showHome;$('#likesBtn').onclick=openLiked;$('#likedClose').onclick=()=>$('#likedOv').classList.add('hide');$('#hHints').onclick=()=>setTab('shop');
 $('#shClose').onclick=$('#shX').onclick=()=>$('#shopOv').classList.add('hide');
 document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
 $('#shAd').onclick=adHint;$('#shShare').onclick=shareCode;$('#shRedeem').onclick=redeem;
@@ -1454,7 +1630,10 @@ try{const App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugi
     else if(!$('#pack').classList.contains('hide')||!$('#browse').classList.contains('hide'))showHome();else App.exitApp();});}catch(_){}
 window.__G=G;window.__L=L;window.__dbg={prog:()=>prog,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
 applyBg();applyLang();credits();checkIn();myCode();initBilling();buildHome();
-const autoRewards=()=>{if((canClaim()||saverOn())&&!G.active&&$('#done').classList.contains('hide'))setTimeout(openRewards,700);};autoRewards();
+// existing players skip the first-run question; brand-new players meet Lia first
+if(!prefs.exp&&(Object.keys(prog.done).length||Object.keys(prog.packs).length)){prefs.exp='pro';prefs.tutDone=1;prefs.tourDone=1;savePrefs();}
+const autoRewards=()=>{if((canClaim()||saverOn())&&!G.active&&$('#done').classList.contains('hide')&&prefs.exp&&(prefs.tourDone||prefs.exp==='pro')&&!gOpen())setTimeout(()=>{if(!gOpen())openRewards();},700);};
+if(!prefs.exp)setTimeout(firstRun,500);else if(!homeGuide())autoRewards();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&checkIn()){syncHints();if(!G.active){buildHome();autoRewards();}}});
 Lib.loadCatalog().then(()=>{mergeRemoteLevels();if(!G.active)buildHome();credits();});
 }
