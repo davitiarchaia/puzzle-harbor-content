@@ -1118,19 +1118,32 @@ function renderPieces(){
   const bc=document.createElement('canvas');bc.width=Math.ceil(L.W*res);bc.height=Math.ceil(L.H*res);
   const bg=bc.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(G.img,G.crop.x,G.crop.y,G.crop.w,G.crop.h,0,0,bc.width,bc.height);
   G.board=bc;
-  const S=Math.ceil(side*res);
-  for(const p of G.pieces){
-    const c=p.cv||(p.cv=document.createElement('canvas'));c.width=S;c.height=S;
-    const g=c.getContext('2d');g.setTransform(res,0,0,res,0,0);g.save();g.clip(p.path);
-    g.drawImage(bc,L.t-p.c*L.pw,L.t-p.r*L.pw,L.W,L.H);
-    // soft 3-D bevel: light along the top-left edges, shade along the bottom-right (inner shadows)
-    const lw=Math.max(1,L.pw*.03),ring=new Path2D();ring.rect(-side,-side,side*3,side*3);ring.addPath(p.path);
-    g.shadowBlur=lw*2.4*res;g.shadowColor='rgba(255,255,255,.55)';g.shadowOffsetX=lw*1.1*res;g.shadowOffsetY=lw*1.1*res;g.fillStyle='#000';g.fill(ring,'evenodd');
-    g.shadowColor='rgba(0,0,0,.5)';g.shadowOffsetX=-lw*1.1*res;g.shadowOffsetY=-lw*1.1*res;g.fill(ring,'evenodd');
-    g.shadowColor='transparent';g.lineWidth=lw*.9;g.strokeStyle='rgba(0,0,0,.28)';g.stroke(p.path);
-    g.restore();
-  }
+  G.gcache=new Map();
+  for(const p of G.pieces)p.cv=groupCanvas([p.id]).cv;
 }
+/* one image for any set of pieces: picture clipped to their union, bevel + outline only on the outside → no lines between joined pieces */
+function groupCanvas(ids){
+  const ps=ids.map(i=>G.pieces[i]),res=L.res,pw=L.pw,T=L.t;
+  let c0=1e9,r0=1e9,c1=-1,r1=-1;for(const p of ps){c0=Math.min(c0,p.c);r0=Math.min(r0,p.r);c1=Math.max(c1,p.c);r1=Math.max(r1,p.r);}
+  const w=(c1-c0+1)*pw+2*T,h=(r1-r0+1)*pw+2*T,c=document.createElement('canvas');c.width=Math.ceil(w*res);c.height=Math.ceil(h*res);
+  const g=c.getContext('2d');g.setTransform(res,0,0,res,0,0);g.imageSmoothingQuality='high';
+  const U=new Path2D();for(const p of ps)U.addPath(p.path,new DOMMatrix().translate((p.c-c0)*pw,(p.r-r0)*pw));
+  g.save();g.clip(U);g.drawImage(G.board,T-c0*pw,T-r0*pw,L.W,L.H);
+  // ring = everything outside the union (reverse-wound frame + same-wound pieces, non-zero rule) → inner shadows fall only along the outer edge
+  const B=T+pw,ring=new Path2D();ring.moveTo(-B,-B);ring.lineTo(-B,h+B);ring.lineTo(w+B,h+B);ring.lineTo(w+B,-B);ring.closePath();ring.addPath(U);
+  const lw=Math.max(1,pw*.03);g.fillStyle='#000';
+  g.shadowBlur=lw*2.4*res;g.shadowColor='rgba(255,255,255,.55)';g.shadowOffsetX=lw*1.1*res;g.shadowOffsetY=lw*1.1*res;g.fill(ring);
+  g.shadowColor='rgba(0,0,0,.5)';g.shadowOffsetX=-lw*1.1*res;g.shadowOffsetY=-lw*1.1*res;g.fill(ring);
+  g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=lw*.9*res;g.shadowOffsetX=0;g.shadowOffsetY=0;g.fill(ring);
+  g.restore();return {cv:c,c0,r0};
+}
+function groupObj(ids){const key=ids.slice().sort((a,b)=>a-b).join(',');let o=G.gcache.get(key);
+  if(!o){if(G.gcache.size>300)G.gcache.clear();o=groupCanvas(ids);G.gcache.set(key,o);}return o;}
+// draw a group at the position of its anchor piece (follows the anchor's tween)
+function drawGroupWorld(o,a){const [x,y]=tweenPos(a);ctx.drawImage(o.cv,L.bx+(x+o.c0-a.c)*L.pw-L.t,L.by+(y+o.r0-a.r)*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
+// table pieces grouped by g; a group whose members are mid-animation is drawn piece by piece
+function tableGroups(skip){const m=new Map();for(const id of G.table){if(skip&&skip.has(id))continue;const p=G.pieces[id];if(!m.has(p.g))m.set(p.g,[]);m.get(p.g).push(id);}return [...m.values()];}
+function drawIds(ids){if(ids.length===1||ids.some(i=>G.pieces[i].an)){for(const i of ids)drawPieceWorld(G.pieces[i]);return;}drawGroupWorld(groupObj(ids),G.pieces[ids[0]]);}
 
 /* tray helpers */
 const visTray=()=>G.edges?G.tray.filter(id=>G.pieces[id].edge):G.tray;
@@ -1165,19 +1178,29 @@ function draw(){
     ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1/V.z;ctx.strokeRect(L.bx-.5/V.z,L.by-.5/V.z,L.W+1/V.z,L.H+1/V.z);
     if(G.hint){ctx.globalAlpha=.35;ctx.drawImage(G.board,L.bx,L.by,L.W,L.H);ctx.globalAlpha=1;}
     if(G.done&&!tweening)ctx.drawImage(G.board,L.bx,L.by,L.W,L.H); // finished: the clean picture, no seams
-    else for(const p of G.pieces)if(p.st===2)drawPieceWorld(p);
+    else{ // everything already on its place = one seamless image
+      const still=[],moving=[];for(const p of G.pieces)if(p.st===2)(p.an?moving:still).push(p.id);
+      if(still.length){const o=groupObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
+      for(const id of moving)drawPieceWorld(G.pieces[id]);}
     ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*dpr*V.z;ctx.shadowOffsetY=2*dpr*V.z;
-    for(const id of G.table){if(drag&&drag.set.has(id))continue;drawPieceWorld(G.pieces[id]);}
+    for(const ids of tableGroups(drag&&drag.set))drawIds(ids);
     ctx.restore();
-    for(const id of G.table){if(drag&&drag.set.has(id))continue;drawPieceWorld(G.pieces[id]);} // second pass: no shadow seams inside joined groups
     ctx.restore();ctx=ctx0;layerOK=!!drag;}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(layer,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.save();ctx.beginPath();ctx.rect(L.play.x,L.play.y-8,L.play.w,L.play.h+8);ctx.clip();
   ctx.setTransform(dpr*V.z,0,0,dpr*V.z,dpr*V.ox,dpr*V.oy);
   // gentle glow on freshly placed pieces
-  for(const p of G.pieces){if(!p.flash||(drag&&drag.set.has(p.id)))continue;const a=1-(now-p.flash)/700;if(a<=0){p.flash=0;continue;}anim=true;
-    ctx.save();ctx.translate(L.bx+p.x*L.pw-L.t,L.by+p.y*L.pw-L.t);ctx.strokeStyle=`rgba(255,236,180,${a*.9})`;ctx.lineWidth=(2+4*a)/V.z;ctx.shadowColor='rgba(255,220,150,.9)';ctx.shadowBlur=14*a*dpr;ctx.stroke(p.path);ctx.restore();}
+  { const fl=[];for(const p of G.pieces){if(!p.flash||(drag&&drag.set.has(p.id)))continue;const a=1-(now-p.flash)/700;if(a<=0){p.flash=0;continue;}anim=true;fl.push([p,a]);}
+    // glow = only the blurred shadow of the piece/group image, drawn far off-screen and shifted back → no seams
+    const done=new Set();
+    for(const [p,a] of fl){if(done.has(p.id))continue;let o,anc=p;
+      if(p.st===1){const ids=G.table.filter(i=>G.pieces[i].g===p.g);ids.forEach(i=>done.add(i));o=ids.length>1?groupObj(ids):null;}
+      const OFF=10000;ctx.save();ctx.shadowColor=`rgba(255,226,160,${(a*.85).toFixed(3)})`;ctx.shadowBlur=(10+14*a)*dpr;ctx.shadowOffsetX=OFF*dpr*V.z;ctx.shadowOffsetY=0;
+      if(o){const [x,y]=tweenPos(anc);ctx.drawImage(o.cv,L.bx+(x+o.c0-anc.c)*L.pw-L.t-OFF,L.by+(y+o.r0-anc.r)*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
+      else{const s2=p.cv.width/L.res,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t-OFF,L.by+y*L.pw-L.t,s2,s2);}
+      ctx.restore();}
+  }
   if(G.hl){const a=(now-G.hl.t0)/1000;if(a>3.2)G.hl=null;else{anim=true;const p=G.pieces[G.hl.id],pulse=.55+.45*Math.sin(a*6);
     ctx.save();ctx.translate(L.bx+p.c*L.pw-L.t,L.by+p.r*L.pw-L.t);ctx.setLineDash([6/V.z,5/V.z]);ctx.strokeStyle=`rgba(255,226,150,${.5+.5*pulse})`;ctx.lineWidth=2.5/V.z;ctx.shadowColor='rgba(255,210,120,.9)';ctx.shadowBlur=12*dpr;ctx.stroke(p.path);ctx.restore();
     if(p.st===1){ctx.save();ctx.translate(L.bx+p.x*L.pw-L.t,L.by+p.y*L.pw-L.t);ctx.strokeStyle=`rgba(255,226,150,${pulse})`;ctx.lineWidth=4/V.z;ctx.shadowColor='rgba(255,210,120,.95)';ctx.shadowBlur=18*dpr;ctx.stroke(p.path);ctx.restore();}}}
@@ -1204,7 +1227,7 @@ function draw(){
     const [wx,wy]=toWorld(drag.x,drag.y);
     ctx.save();ctx.setTransform(dpr*V.z,0,0,dpr*V.z,dpr*V.ox,dpr*V.oy);ctx.translate(wx,wy);ctx.scale(sc,sc);ctx.translate(-wx,-wy);
     ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=(6+14*e)*dpr;ctx.shadowOffsetY=(2+10*e)*dpr;
-    for(const id of drag.members)drawPieceWorld(G.pieces[id]);ctx.shadowColor='transparent';for(const id of drag.members)drawPieceWorld(G.pieces[id]);ctx.restore();}
+    if(drag.members.length>1)drawGroupWorld(groupObj(drag.members),G.pieces[drag.members[0]]);else drawPieceWorld(G.pieces[drag.id]);ctx.restore();}
   if(anim)req();
 }
 
