@@ -82,6 +82,9 @@ h2{font-size:15px;font-weight:600;color:var(--muted);margin:26px 2px 12px}
 .lt.next{box-shadow:0 0 0 3px var(--accent),0 6px 18px rgba(255,201,120,.35)}
 /* game */
 #game canvas{position:absolute;left:0;top:0;touch-action:none;display:block}
+/* the piece in your hand lives on its own GPU layer: moving the finger only moves this layer, nothing is redrawn */
+#dragW{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:none;will-change:transform;width:1px;height:1px;overflow:visible}
+#dragW canvas{position:static;pointer-events:none;will-change:transform;transform-origin:0 0;transition:transform .16s cubic-bezier(.2,.9,.3,1.15)}
 .bar{position:absolute;left:0;right:0;top:0;padding:calc(8px + var(--st)) calc(10px + var(--sr)) 8px calc(10px + var(--sl));display:flex;align-items:center;gap:8px;z-index:2;pointer-events:none}
 .bar>*{pointer-events:auto}
 .gt{flex:1;display:flex;flex-direction:column;line-height:1.15;padding-left:4px;pointer-events:none}
@@ -501,6 +504,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 
 <div id="game" class="screen hide">
   <canvas id="c"></canvas>
+  <div id="dragW"><canvas id="dragC"></canvas></div>
   <div class="bar">
     <button class="icon" id="gBack" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
     <div class="gt"><b id="gTitle"></b><span id="gSub"></span><div class="prog"><i id="gProg"></i></div></div>
@@ -1167,7 +1171,7 @@ function renderBrowse(){
     if(x.prem)b.insertAdjacentHTML('beforeend','<div class="pcrown">👑</div>');
     b.onclick=x.play;g.appendChild(b);}
 }
-function show(id){for(const s of ['#home','#pack','#browse','#game'])$(s).classList.toggle('hide',s!==id);$('#done').classList.add('hide');}
+function show(id){for(const s of ['#home','#pack','#browse','#game'])$(s).classList.toggle('hide',s!==id);$('#done').classList.add('hide');if(id!=='#game'){drag=null;hideSprite();}}
 function showHome(){G.active=false;show('#home');buildHome();gHide();homeGuide();}
 
 /* ---------- daily collection calendar ---------- */
@@ -1395,12 +1399,7 @@ function draw(){
   for(let k=0;k<v.length;k++){const s=slotPos(k);if(L.horiz?(s.x>L.cw||s.x+L.slot<0):(s.y>L.ch||s.y+L.slot<0))continue;
     const p=G.pieces[v[k]];if(G.hl&&G.hl.id===p.id&&p.st===0){ctx.save();ctx.shadowColor='rgba(255,210,120,.95)';ctx.shadowBlur=22*dpr;ctx.drawImage(p.cv,s.x,s.y,L.slot,L.slot);ctx.restore();}ctx.drawImage(p.cv,s.x,s.y,L.slot,L.slot);}
   ctx.restore();
-  // dragged piece (screen space, board scale)
-  if(drag){const k=Math.min(1,(now-drag.t0)/140),e=ease(k),sc=drag.s0+(1.06-drag.s0)*e;if(k<1)anim=true;
-    const [wx,wy]=toWorld(drag.x,drag.y);
-    ctx.save();ctx.setTransform(dpr*V.z,0,0,dpr*V.z,dpr*V.ox,dpr*V.oy);ctx.translate(wx,wy);ctx.scale(sc,sc);ctx.translate(-wx,-wy);
-    ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=(6+14*e)*dpr;ctx.shadowOffsetY=(2+10*e)*dpr;
-    if(drag.members.length>1)drawGroupWorld(groupObj(drag.members),G.pieces[drag.members[0]]);else drawPieceWorld(G.pieces[drag.id]);ctx.restore();}
+  if(!drag)hideSprite(); // the dropped piece is now painted on the canvas in this same frame
   if(anim)req();
 }
 
@@ -1417,7 +1416,7 @@ function hitTable(wx,wy){
 function startDragFromTray(k,x,y){
   const id=visTray()[k];G.tray.splice(G.tray.indexOf(id),1);
   const p=G.pieces[id],lift=Math.max(L.pw*.5,26/V.z);p.st=1;p.g=id;G.table.push(id);
-  drag={id,members:[id],set:new Set([id]),x,y,ox:L.pw/2,oy:L.pw/2+lift,pid:trayT.pid,t0:performance.now(),s0:Math.min(1,L.slot/((L.pw+2*L.t)*V.z))};layerOK=false;moveDrag(x,y);trayT=null;G.scroll=clamp(G.scroll,0,maxScroll());vib(8);req();
+  drag={id,members:[id],set:new Set([id]),x,y,ox:L.pw/2,oy:L.pw/2+lift,pid:trayT.pid,t0:performance.now(),s0:Math.min(1,L.slot/((L.pw+2*L.t)*V.z))};layerOK=false;moveDrag(x,y);makeSprite();trayT=null;G.scroll=clamp(G.scroll,0,maxScroll());vib(8);req();
 }
 cv.addEventListener('pointerdown',e=>{
   if(!G.active||G.done)return;try{cv.setPointerCapture(e.pointerId);}catch(_){}
@@ -1433,7 +1432,7 @@ cv.addEventListener('pointerdown',e=>{
   if(inPlay(x,y)){
     const [wx,wy]=toWorld(x,y),id=hitTable(wx,wy);
     if(id>=0){const p=G.pieces[id],mem=G.table.filter(i=>G.pieces[i].g===p.g);G.table=G.table.filter(i=>G.pieces[i].g!==p.g).concat(mem);
-      for(const q of mem)G.pieces[q].an=null;drag={id,members:mem,set:new Set(mem),x,y,ox:wx-(L.bx+p.x*L.pw),oy:wy-(L.by+p.y*L.pw),pid:e.pointerId,t0:performance.now(),s0:1};layerOK=false;vib(4);req();return;}
+      for(const q of mem)G.pieces[q].an=null;drag={id,members:mem,set:new Set(mem),x,y,ox:wx-(L.bx+p.x*L.pw),oy:wy-(L.by+p.y*L.pw),pid:e.pointerId,t0:performance.now(),s0:1};layerOK=false;makeSprite();vib(4);req();return;}
     pan={pid:e.pointerId,sx:x,sy:y,ox:V.ox,oy:V.oy};
   }
 });
@@ -1451,7 +1450,7 @@ cv.addEventListener('pointermove',e=>{
       G.scroll=clamp(trayT.s0-along,0,maxScroll());req();}
     return;
   }
-  if(drag&&drag.pid===e.pointerId){moveDrag(x,y);req();return;}
+  if(drag&&drag.pid===e.pointerId){moveDrag(x,y);return;} // only the drag layer moves
   if(pan&&pan.pid===e.pointerId&&V.z>1){V.ox=pan.ox+x-pan.sx;V.oy=pan.oy+y-pan.sy;clampView();req();}
 });
 function endPtr(e){
@@ -1476,10 +1475,30 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const x=e.clientX,y=e.clientY
 function clampView(){if(V.z<=1.001){V.z=1;V.ox=0;V.oy=0;return;}
   const cx=L.play.x+L.play.w/2,cy=L.play.y+L.play.h/2,mx=L.play.w*.5*V.z,my=L.play.h*.5*V.z;
   V.ox=clamp(V.ox,cx-cx*V.z-mx,cx-cx*V.z+mx);V.oy=clamp(V.oy,cy-cy*V.z-my,cy-cy*V.z+my);}
+const LIFT=1.06,SPAD=26;
+function makeSprite(){
+  const a=G.pieces[drag.id],o=drag.members.length>1?groupObj(drag.members):{cv:a.cv,c0:a.c,r0:a.r};
+  const w=o.cv.width/L.res*V.z*LIFT,h=o.cv.height/L.res*V.z*LIFT,c=$('#dragC'),g=c.getContext('2d');
+  c.width=Math.ceil((w+2*SPAD)*dpr);c.height=Math.ceil((h+2*SPAD)*dpr);c.style.width=(w+2*SPAD)+'px';c.style.height=(h+2*SPAD)+'px';
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w+2*SPAD,h+2*SPAD);g.imageSmoothingQuality='high';
+  g.shadowColor='rgba(0,0,0,.42)';g.shadowBlur=16*dpr;g.shadowOffsetY=9*dpr;g.drawImage(o.cv,SPAD,SPAD,w,h); // shadow drawn once, not every frame
+  drag.sp={o};placeSprite();
+  // grow from the picked-up size (tray slot or board size) to the lifted size around the finger
+  const ox=drag.x-drag.sx0,oy=drag.y-drag.sy0;c.style.transformOrigin=`${ox}px ${oy}px`;
+  c.style.transition='none';c.style.transform=`scale(${(drag.s0/LIFT).toFixed(4)})`;$('#dragW').style.display='block';
+  void c.offsetWidth;c.style.transition='';c.style.transform='scale(1)';
+}
+function placeSprite(){if(!drag||!drag.sp)return;const a=G.pieces[drag.id],o=drag.sp.o;
+  const tx=V.ox+V.z*(L.bx+(a.x+o.c0-a.c)*L.pw-L.t),ty=V.oy+V.z*(L.by+(a.y+o.r0-a.r)*L.pw-L.t);
+  const lx=drag.x+(tx-drag.x)*LIFT-SPAD,ly=drag.y+(ty-drag.y)*LIFT-SPAD;
+  if(!drag.sx0&&drag.sx0!==0){drag.sx0=lx;drag.sy0=ly;}
+  $('#dragW').style.transform=`translate3d(${lx}px,${ly}px,0)`;}
+function hideSprite(){const w=$('#dragW');if(w.style.display!=='none'){w.style.display='none';}}
 function moveDrag(x,y){
   drag.x=x;drag.y=y;const [wx,wy]=toWorld(x,y),a=G.pieces[drag.id];
   a.x=(wx-drag.ox-L.bx)/L.pw;a.y=(wy-drag.oy-L.by)/L.pw;
   for(const id of drag.members){const m=G.pieces[id];m.x=a.x+(m.c-a.c);m.y=a.y+(m.r-a.r);}
+  placeSprite();
 }
 function dropPiece(){
   const d=drag;drag=null;const a=G.pieces[d.id],mem=d.members.map(i=>G.pieces[i]),now=performance.now();
