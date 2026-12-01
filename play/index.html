@@ -290,6 +290,36 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 .wk .bar2 i{display:block;height:100%;background:var(--accent2)}
 .wk .ph-ic svg{color:var(--accent)}
 .wk.ready .ph-ic{background:rgba(255,201,120,.25);animation:pulse2 1.8s ease-in-out infinite}
+.side{display:flex;gap:12px;min-width:0}
+.side>.dcard{flex:1 1 0;min-width:0}
+.tk .bar2{height:7px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
+.tk .bar2 i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.tk .ph-ic svg{color:var(--accent2)}
+.tk.ready .ph-ic{background:rgba(255,201,120,.25);animation:pulse2 1.8s ease-in-out infinite}
+.tk .tt2{font-size:15px}
+/* finished weekly chest shrinks to a small icon */
+.wk .wkok{display:none}
+.side>.wk.mini{flex:0 0 64px;padding:0;justify-content:center;position:relative}
+.wk.mini .tx{display:none}.wk.mini .ph-ic{margin:0;opacity:.75}
+.wk.mini .wkok{display:flex;position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:var(--accent2);color:#14302a;align-items:center;justify-content:center}
+.wk.mini .wkok svg{width:13px;height:13px;stroke-width:3}
+/* daily tasks sheet */
+#tkOv .card{max-height:90vh;display:flex;flex-direction:column}#tkOv .bd{overflow-y:auto}
+.tkl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tkr{display:flex;align-items:center;gap:10px;border-radius:14px;background:rgba(255,255,255,.07);padding:10px 10px 10px 12px}
+.tkr .nm{flex:1;min-width:0;font-size:14.5px;font-weight:600}
+.tkr .pb{height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
+.tkr .pb i{display:block;height:100%;background:var(--accent2)}
+.tkr .pn{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.tkr .tkrw{font-size:12px;color:var(--accent);font-weight:700;white-space:nowrap}
+.tkb{flex:none;width:48px;height:48px;border-radius:14px;border:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--muted);cursor:pointer}
+.tkb svg{width:24px;height:24px}
+.tkb.can{background:var(--accent);color:#2a2014;animation:pulse2 1.6s ease-in-out infinite}
+.tkb.got{background:rgba(159,224,200,.2);color:var(--accent2)}
+.tkr.done .nm{opacity:.7}
+.tkr.big{background:linear-gradient(135deg,rgba(255,201,120,.22),rgba(159,224,200,.12));box-shadow:inset 0 0 0 1px rgba(255,201,120,.4)}
+.tkr.big .tkb svg{color:inherit}
+.tknew{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
 /* album bar in pack */
 .alb{display:flex;align-items:center;gap:10px;border-radius:14px;background:rgba(255,255,255,.07);padding:10px 12px;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .alb svg{width:22px;height:22px;color:var(--accent);flex:none}.alb span{flex:1}
@@ -404,6 +434,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.7c2 .7 3.2 2.5 3.5 5.3"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
@@ -431,7 +462,10 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
     <div class="row2">
       <div class="dcard" id="daily"><img id="dailyImg" alt=""><div class="tx"><div class="k" data-i="daily"></div><div class="tt2" id="dailyTt"></div><div class="mm" id="dailyMeta"></div></div>
         <div class="dbtns"><button class="go" id="dailyBtn" data-i="play"></button><button class="icon sm" id="calBtn" aria-label="Daily collection"><svg class="i"><use href="#i-cal"/></svg></button></div></div>
-      <button class="dcard wk" id="wkCard"><div class="ph-ic"><svg class="i"><use href="#i-chest"/></svg></div><div class="tx"><div class="k" data-i="weekly"></div><div class="tt2" id="wkT"></div><div class="bar2"><i id="wkBar"></i></div></div></button>
+      <div class="side">
+      <button class="dcard tk" id="tkCard"><div class="ph-ic"><svg class="i"><use href="#i-tasks"/></svg></div><div class="tx"><div class="k" data-i="tasksT"></div><div class="tt2" id="tkT"></div><div class="bar2"><i id="tkBar"></i></div></div></button>
+      <button class="dcard wk" id="wkCard"><div class="ph-ic"><svg class="i"><use href="#i-chest"/></svg></div><div class="tx"><div class="k" data-i="weekly"></div><div class="tt2" id="wkT"></div><div class="bar2"><i id="wkBar"></i></div></div><span class="wkok"><svg class="i"><use href="#i-check"/></svg></span></button>
+      </div>
     </div>
     <div class="lvhead"><h2 data-i="levels"></h2><div class="lvnav hide" id="lvNav"><button class="icon sm" id="lvPrev" aria-label="Previous levels"><svg class="i"><use href="#i-back"/></svg></button><b id="lvRange"></b><button class="icon sm flip" id="lvNext" aria-label="Next levels"><svg class="i"><use href="#i-back"/></svg></button></div></div>
     <div class="lvic" id="levels"></div>
@@ -610,6 +644,12 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
   </div>
 </div>
 
+<div id="tkOv" class="ov hide">
+  <div class="card"><button class="xcl" id="tkX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="bd"><h3 data-i="tasksT"></h3><div class="m" data-i="tasksSub"></div><div class="tkl" id="tkList"></div><div class="tknew" id="tkNew"></div></div>
+  </div>
+</div>
+
 <div id="shopOv" class="ov hide">
   <div class="card"><button class="xcl" id="shX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="bd">
@@ -711,7 +751,7 @@ function mergeRemoteLevels(){const ex=(Lib.cat&&Lib.cat.levels)||[];LEVELS.lengt
 mergeRemoteLevels();
 let lvPage=null;
 
-const PROG0=()=>({xp:0,done:{},packs:{},daily:{},hints:5,keys:0,prem:{},gallery:false,club:0,adH:{d:'',n:0},likes:{},week:{id:'',n:0,claimed:false},album:{},code:'',redeemed:'',login:{days:{},streak:0,last:null,claimed:null}});
+const PROG0=()=>({xp:0,done:{},packs:{},daily:{},hints:5,keys:0,prem:{},gallery:false,club:0,adH:{d:'',n:0},likes:{},week:{id:'',n:0,claimed:false},album:{},tasks:{d:'',c:{},got:{},all:false},code:'',redeemed:'',login:{days:{},streak:0,last:null,claimed:null}});
 let prog=Object.assign(PROG0(),store.get('ph2_progress',{}));
 const saveProg=()=>store.set('ph2_progress',prog);
 const navLang=(navigator.language||'en').slice(0,2);
@@ -902,8 +942,35 @@ function weekId(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));r
 function curWeek(){if(prog.week.id!==weekId())prog.week={id:weekId(),n:0,claimed:false};return prog.week;}
 function buildWeek(){const w=curWeek(),n=Math.min(w.n,7);
   $('#wkT').textContent=w.claimed?t('weeklyDone'):t('weeklyDesc',n);$('#wkBar').style.width=(100*n/7)+'%';
-  $('#wkCard').classList.toggle('ready',n>=7&&!w.claimed);}
+  $('#wkCard').classList.toggle('ready',n>=7&&!w.claimed);$('#wkCard').classList.toggle('mini',!!w.claimed);$('#wkCard').setAttribute('aria-label',t('weekly'));buildTasks();}
 $('#wkCard').onclick=()=>{const w=curWeek();if(w.n>=7&&!w.claimed){w.claimed=true;prog.hints+=5;prog.keys+=1;refreshAll();Audio.fanfare();vib([20,60,20]);toast(t('chestGot'));}else toast(w.claimed?t('weeklyDone'):t('weeklyDesc',Math.min(w.n,7)));};
+/* daily tasks: small chests of hints, all done → a premium key */
+const TASKS=[{id:'start',n:1,h:1},{id:'solve',n:3,h:2},{id:'combo',n:3,h:2},{id:'daily',n:1,h:1},{id:'pieces',n:100,h:2}];
+function curTasks(){if(!prog.tasks||prog.tasks.d!==dayStr())prog.tasks={d:dayStr(),c:{},got:{},all:false};return prog.tasks;}
+const tkVal=(T,k)=>Math.min(T.c[k.id]||0,k.n);
+function taskAdd(id,v=1){const T=curTasks(),k=TASKS.find(x=>x.id===id);if(!k)return;const was=tkVal(T,k);T.c[id]=(T.c[id]||0)+v;saveProg();
+  if(was<k.n&&tkVal(T,k)>=k.n){toast('✓ '+t('taskDone',t('task_'+id,k.n)));if(G.active)Audio.crack(.15,1.6);}}
+function buildTasks(){const T=curTasks();let dn=0,can=false;
+  for(const k of TASKS){const ok=tkVal(T,k)>=k.n;if(T.got[k.id])dn++;else if(ok)can=true;}
+  if(dn===TASKS.length&&!T.all)can=true;
+  $('#tkT').textContent=T.all?t('tasksAll'):t('tasksN',dn,TASKS.length);$('#tkBar').style.width=(100*dn/TASKS.length)+'%';
+  $('#tkCard').classList.toggle('ready',can);if(!$('#tkOv').classList.contains('hide'))buildTaskSheet();}
+function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=(m-n)/1000|0;return [s/3600|0,(s%3600)/60|0];}
+function buildTaskSheet(){const T=curTasks(),L=$('#tkList');L.innerHTML='';let dn=0;
+  const row=(cls,name,cur,max,rw,state,onc)=>{const r=document.createElement('div');r.className='tkr '+cls;
+    r.innerHTML=`<div style="flex:1;min-width:0"><div class="nm"></div><div class="pb"><i style="width:${100*cur/max}%"></i></div><div class="pn">${cur} / ${max}</div></div><span class="tkrw"></span><button class="tkb ${state}"><svg class="i"><use href="#${state==='got'?'i-check':'i-chest'}"/></svg></button>`;
+    r.querySelector('.nm').textContent=name;r.querySelector(".tkrw").textContent=rw;r.querySelector('.tkb').onclick=onc;L.appendChild(r);};
+  for(const k of TASKS){const cur=tkVal(T,k),ok=cur>=k.n,got=!!T.got[k.id];if(got)dn++;
+    row(got?'done':'',t('task_'+k.id,k.n),cur,k.n,(k.h===1?t('plusHint'):t('plusHints',k.h)),got?'got':ok?'can':'',()=>{
+      if(got)return toast(t('claimed'));if(!ok)return toast(t('taskTodo'));
+      T.got[k.id]=1;prog.hints+=k.h;Audio.crack(.2,1.4);setTimeout(()=>Audio.crack(.18,1.8),110);vib([10,40,10]);toast(t('gotHints',k.h));refreshAll();});}
+  const allOk=dn===TASKS.length;
+  row('big',t('tasksBig'),dn,TASKS.length,'+1 🔑',T.all?'got':allOk?'can':'',()=>{
+    if(T.all)return toast(t('claimed'));if(!allOk)return toast(t('tasksBigTodo'));
+    T.all=true;prog.keys++;Audio.fanfare();vib([20,60,20]);toast(t('gotKey'));refreshAll();});
+  const [h,m]=untilMidnight();$('#tkNew').textContent=t('tasksNew',h,m);}
+$('#tkCard').onclick=()=>{buildTaskSheet();$('#tkOv').classList.remove('hide');};
+$('#tkX').onclick=()=>$('#tkOv').classList.add('hide');
 /* album rewards: finish a whole pack */
 const albumReady=pk=>!prog.album[pk.id]&&pk.puzzles.every(p=>prog.packs[p.id]);
 function streak(){let n=0;const d=new Date();if(!prog.daily[dayStr(d)])d.setDate(d.getDate()-1);while(prog.daily[dayStr(d)]){n++;d.setDate(d.getDate()-1);}return n;}
@@ -1269,7 +1336,7 @@ function startPuzzle(it,img){
   else{G.tray=G.pieces.map(p=>p.id);for(let k=G.tray.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[G.tray[k],G.tray[j]]=[G.tray[j],G.tray[k]];}G.table=[];}
   // one golden piece per puzzle (16+ pieces): kept in the save so it doesn't move around
   G.gold=saved?(saved.gold!=null?saved.gold:-1):(G.pieces.length>=16&&it.kind!=='photo'?G.pieces[Math.random()*G.pieces.length|0].id:-1);
-  if(G.gold>=0&&G.pieces[G.gold].st===2)G.gold=-1;G.combo=0;G.cLast=0;
+  if(G.gold>=0&&G.pieces[G.gold].st===2)G.gold=-1;G.combo=0;G.cLast=0;taskAdd('start');
   $('#gTitle').textContent=it.mystery?t('mystery'):it.title;$('#gSub').textContent=it.sub;
   ['#gPeek','#gEdge'].forEach(s=>$(s).classList.remove('on'));$('#gPeek').classList.toggle('hide',!!it.mystery);$('#gMusic').classList.toggle('on',prefs.music);
   show('#game');
@@ -1573,7 +1640,7 @@ function dropPiece(){
   if(Math.hypot(a.x-a.c,a.y-a.r)<tol){ // the whole group lands in its place on the board
     for(const m of mem){tween(m,130);m.x=m.c;m.y=m.r;m.st=2;m.flash=now;}
     G.table=G.table.filter(i=>G.pieces[i].st!==2);
-    const ch=comboHit(a);Audio.crack(.22,ch.rate);vib(6);
+    const ch=comboHit(a);Audio.crack(.22,ch.rate);vib(6);taskAdd('pieces',mem.length);
     if(mem.some(m=>m.id===G.gold))setTimeout(()=>goldReward(a),ch.n>=2?650:150);
     updateProg();
     if(G.pieces.every(q=>q.st===2))setTimeout(win,650);
@@ -1631,6 +1698,7 @@ function fxSparks(x,y,n){const fx=$('#fx');for(let i=0;i<n;i++){const d=document
   d.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;fx.appendChild(d);setTimeout(()=>d.remove(),750);}}
 function comboHit(p){const now=performance.now();G.combo=now-(G.cLast||0)<COMBO_MS?G.combo+1:1;G.cLast=now;const n=G.combo;
   if(n>=2){const [x,y]=scrOf(p);fxText(x,y,'×'+n,n>=5);fxSparks(x,y,Math.min(4+n*2,18));
+    if(n===5)taskAdd('combo');
     if(n===5||n===10){const h=n===5?1:2;prog.hints+=h;saveProg();syncHints();setTimeout(()=>banner('×'+n,t(n===5?'combo5':'combo10')),300);}}
   return {n,rate:Math.min(1+(n-1)*.07,1.7)};}
 /* ---------- golden piece: a little treasure in every puzzle ---------- */
@@ -1662,6 +1730,7 @@ function win(){
   else if(it.kind==='daily')prog.daily[it.date]=it.thumb||true;
   else if(it.kind==='pack')prog.packs[it.key]=true;
   if(it.kind!=='photo')curWeek().n++;
+  taskAdd('solve');if(it.kind==='daily')taskAdd('daily');
   const xpN=Math.round(G.pieces.length*(it.kind==='daily'?1.5:it.kind==='photo'?.5:1)),xr=gainXp(xpN);
   saveProg();Audio.fanfare();vib([20,60,20]);
   const lines=t('wins');
@@ -1763,7 +1832,7 @@ function credits(){let h=LEVELS.map((l,i)=>`${i+1}. ${esc(l.title)} — ${esc(l.
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!G.active)return;layout();renderPieces();clampTable();req();},150);});
 try{const App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
   if(App)App.addListener('backButton',()=>{
-    for(const o of ['#lvUp','#adOv','#askOv','#likedOv','#shopOv','#settings','#photoOv','#calOv','#rewOv'])if(!$(o).classList.contains('hide')){$(o).classList.add('hide');return;}
+    for(const o of ['#tkOv','#lvUp','#adOv','#askOv','#likedOv','#shopOv','#settings','#photoOv','#calOv','#rewOv'])if(!$(o).classList.contains('hide')){$(o).classList.add('hide');return;}
     if(G.active||!$('#done').classList.contains('hide')){saveGame();showHome();}
     else if(!$('#pack').classList.contains('hide')||!$('#browse').classList.contains('hide'))showHome();else App.exitApp();});}catch(_){}
 window.__G=G;window.__L=L;window.__V=V;window.__dbg={slotPos,visTray,prog:()=>prog,prefs:()=>prefs,setTab,showHome,playDaily,playItem,packItem,openPremium,openLiked,openBrowse:typeof openBrowse!=="undefined"?openBrowse:null,saveGame,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
