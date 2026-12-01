@@ -335,6 +335,15 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 .ghand i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:rgba(255,250,235,.85);box-shadow:0 0 0 6px rgba(255,214,140,.35),0 4px 14px rgba(0,0,0,.4)}
 .ghand.go{animation:handmove 2.4s ease-in-out infinite}
 @keyframes handmove{0%{transform:translate(var(--x0),var(--y0)) scale(1);opacity:0}10%{opacity:1;transform:translate(var(--x0),var(--y0)) scale(.85)}70%{transform:translate(var(--x1),var(--y1)) scale(.85);opacity:1}85%{transform:translate(var(--x1),var(--y1)) scale(1);opacity:.9}100%{transform:translate(var(--x1),var(--y1)) scale(1);opacity:0}}
+/* progress milestones (25 / 50 / 75 %) */
+#ms{position:absolute;left:50%;top:calc(var(--st) + 84px);z-index:3;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,214,150,.96),rgba(255,190,120,.96));color:#3a2410;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none;
+  transform:translate(-50%,-14px) scale(.9);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+#ms.on{transform:translate(-50%,0) scale(1);opacity:1}
+#ms b{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;border-radius:50%;background:#fff6e6;font-size:15px;font-weight:900;color:#c56a1c;box-shadow:inset 0 0 0 3px rgba(197,106,28,.25)}
+#ms span{font-weight:800;font-size:15px;white-space:nowrap;max-width:72vw;overflow:hidden;text-overflow:ellipsis}
+#gProg.pulse{animation:ppulse 1.2s ease-out}
+@keyframes ppulse{0%,100%{filter:none}30%{filter:brightness(1.8) saturate(1.4)}}
 #celeb{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 #celeb::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,226,160,.22),rgba(10,16,28,0) 65%);opacity:0}
 #celeb.go::before{animation:cglow 3.2s ease-in-out forwards}
@@ -505,6 +514,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 <div id="game" class="screen hide">
   <canvas id="c"></canvas>
   <div id="dragW"><canvas id="dragC"></canvas></div>
+  <div id="ms" class="hide"><b id="msP"></b><span id="msT"></span></div>
   <div class="bar">
     <button class="icon" id="gBack" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
     <div class="gt"><b id="gTitle"></b><span id="gSub"></span><div class="prog"><i id="gProg"></i></div></div>
@@ -1231,7 +1241,8 @@ function startPuzzle(it,img){
   ['#gPeek','#gEdge'].forEach(s=>$(s).classList.remove('on'));$('#gPeek').classList.toggle('hide',!!it.mystery);$('#gMusic').classList.toggle('on',prefs.music);
   show('#game');
   G.wave=null;G.edgeWaved=G.pieces.every(q=>!q.edge||q.st===2);
-  layout();renderPieces();clampTable();updateProg();req();
+  {const f=G.pieces.filter(q=>q.st===2).length/G.pieces.length;G.ms=[25,50,75].filter(m=>f*100>=m);}
+  G.board=null;layout();renderPieces();clampTable();updateProg();req();
   $('#loading').classList.add('hide');G.t0=performance.now();G.lastPlace=G.t0;G.tut=0;
   if(!prefs.tutDone&&prefs.exp&&G.pieces.every(p=>p.st===0))setTimeout(tutStart,800);
 }
@@ -1289,20 +1300,31 @@ function piecePath(r,c){
   edge(p,T,T+w,T,T,left,-el[0],el[1]);
   p.closePath();return p;
 }
-function renderPieces(){
+// phone-safe image budget: all piece images together ≤ ~10 MP, any single image ≤ 2048 px per side
+const MAXSIDE=2048;
+let rpQ=null;
+function renderPieces(progressive){
   const n=G.pieces.length,side=L.pw+2*L.t;
-  let res=dpr*Math.max(1,V.z);res=Math.min(res,Math.sqrt(32e6/n)/side,4096/L.W);res=Math.max(1,res);L.res=res;
-  const bc=document.createElement('canvas');bc.width=Math.ceil(L.W*res);bc.height=Math.ceil(L.H*res);
-  const bg=bc.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(G.img,G.crop.x,G.crop.y,G.crop.w,G.crop.h,0,0,bc.width,bc.height);
-  G.board=bc;
-  G.gcache=new Map();
-  for(const p of G.pieces)p.cv=groupCanvas([p.id]).cv;
+  let res=dpr*Math.max(1,V.z);res=Math.min(res,Math.sqrt(10e6/n)/side,MAXSIDE/side);res=Math.max(1,res);
+  const bres=Math.max(1,Math.min(res,MAXSIDE/Math.max(L.W,L.H)));
+  if(!G.board||Math.abs((G.bres||0)-bres)>.01||G.boardW!==L.W){
+    const bc=document.createElement('canvas');bc.width=Math.ceil(L.W*bres);bc.height=Math.ceil(L.H*bres);
+    const bg=bc.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(G.img,G.crop.x,G.crop.y,G.crop.w,G.crop.h,0,0,bc.width,bc.height);
+    G.board=bc;G.bres=bres;G.boardW=L.W;}
+  L.res=res;G.gcache=new Map();if(rpQ){cancelAnimationFrame(rpQ.raf);rpQ=null;}
+  const fresh=!progressive||G.pieces.some(p=>!p.cv||p.cvW!==L.pw);
+  if(fresh){for(const p of G.pieces){const o=groupCanvas([p.id]);p.cv=o.cv;p.cvr=o.res;p.cvW=L.pw;}return;}
+  // after a zoom: re-draw the pieces sharper a few per frame (old ones stay on screen meanwhile) → no freeze
+  const ids=G.pieces.map(p=>p.id).sort((a,b)=>G.pieces[a].st-G.pieces[b].st);let k=0;
+  const step=()=>{const t0=performance.now();while(k<ids.length&&performance.now()-t0<6){const p=G.pieces[ids[k++]],o=groupCanvas([p.id]);p.cv=o.cv;p.cvr=o.res;}
+    layerOK=false;req();if(k<ids.length)rpQ.raf=requestAnimationFrame(step);else rpQ=null;};
+  rpQ={raf:requestAnimationFrame(step)};
 }
 /* one image for any set of pieces: picture clipped to their union, bevel + outline only on the outside → no lines between joined pieces */
 function groupCanvas(ids){
-  const ps=ids.map(i=>G.pieces[i]),res=L.res,pw=L.pw,T=L.t;
+  const ps=ids.map(i=>G.pieces[i]),pw=L.pw,T=L.t;
   let c0=1e9,r0=1e9,c1=-1,r1=-1;for(const p of ps){c0=Math.min(c0,p.c);r0=Math.min(r0,p.r);c1=Math.max(c1,p.c);r1=Math.max(r1,p.r);}
-  const w=(c1-c0+1)*pw+2*T,h=(r1-r0+1)*pw+2*T,c=document.createElement('canvas');c.width=Math.ceil(w*res);c.height=Math.ceil(h*res);
+  const w=(c1-c0+1)*pw+2*T,h=(r1-r0+1)*pw+2*T,res=Math.max(.5,Math.min(L.res,MAXSIDE/Math.max(w,h))),c=document.createElement('canvas');c.width=Math.ceil(w*res);c.height=Math.ceil(h*res);
   const g=c.getContext('2d');g.setTransform(res,0,0,res,0,0);g.imageSmoothingQuality='high';
   const U=new Path2D();for(const p of ps)U.addPath(p.path,new DOMMatrix().translate((p.c-c0)*pw,(p.r-r0)*pw));
   g.save();g.clip(U);g.drawImage(G.board,T-c0*pw,T-r0*pw,L.W,L.H);
@@ -1312,12 +1334,12 @@ function groupCanvas(ids){
   g.shadowBlur=lw*2.4*res;g.shadowColor='rgba(255,255,255,.55)';g.shadowOffsetX=lw*1.1*res;g.shadowOffsetY=lw*1.1*res;g.fill(ring);
   g.shadowColor='rgba(0,0,0,.5)';g.shadowOffsetX=-lw*1.1*res;g.shadowOffsetY=-lw*1.1*res;g.fill(ring);
   g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=lw*.9*res;g.shadowOffsetX=0;g.shadowOffsetY=0;g.fill(ring);
-  g.restore();return {cv:c,c0,r0};
+  g.restore();return {cv:c,c0,r0,res};
 }
 function groupObj(ids){const key=ids.slice().sort((a,b)=>a-b).join(',');let o=G.gcache.get(key);
   if(!o){if(G.gcache.size>300)G.gcache.clear();o=groupCanvas(ids);G.gcache.set(key,o);}return o;}
 // draw a group at the position of its anchor piece (follows the anchor's tween)
-function drawGroupWorld(o,a){const [x,y]=tweenPos(a);ctx.drawImage(o.cv,L.bx+(x+o.c0-a.c)*L.pw-L.t,L.by+(y+o.r0-a.r)*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
+function drawGroupWorld(o,a){const [x,y]=tweenPos(a);ctx.drawImage(o.cv,L.bx+(x+o.c0-a.c)*L.pw-L.t,L.by+(y+o.r0-a.r)*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
 // table pieces grouped by g; a group whose members are mid-animation is drawn piece by piece
 function tableGroups(skip){const m=new Map();for(const id of G.table){if(skip&&skip.has(id))continue;const p=G.pieces[id];if(!m.has(p.g))m.set(p.g,[]);m.get(p.g).push(id);}return [...m.values()];}
 function drawIds(ids){if(ids.length===1||ids.some(i=>G.pieces[i].an)){for(const i of ids)drawPieceWorld(G.pieces[i]);return;}drawGroupWorld(groupObj(ids),G.pieces[ids[0]]);}
@@ -1338,7 +1360,7 @@ function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,
 const ease=k=>1-Math.pow(1-k,3);
 function tweenPos(p){if(!p.an)return [p.x,p.y];const k=(performance.now()-p.an.t0)/p.an.d;if(k>=1){p.an=null;return [p.x,p.y];}const e=ease(k);return [p.an.x0+(p.x-p.an.x0)*e,p.an.y0+(p.y-p.an.y0)*e];}
 function tween(p,d){p.an={x0:p.x,y0:p.y,t0:performance.now(),d:d||150};}
-function drawPieceWorld(p){const s=p.cv.width/L.res,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t,L.by+y*L.pw-L.t,s,s);}
+function drawPieceWorld(p){const s=p.cv.width/p.cvr,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t,L.by+y*L.pw-L.t,s,s);}
 function draw(){
   raf=0;if(!G.active)return;
   const now=performance.now();let anim=false;
@@ -1357,7 +1379,7 @@ function draw(){
     if(G.done&&!tweening)ctx.drawImage(G.board,L.bx,L.by,L.W,L.H); // finished: the clean picture, no seams
     else{ // everything already on its place = one seamless image
       const still=[],moving=[];for(const p of G.pieces)if(p.st===2)(p.an?moving:still).push(p.id);
-      if(still.length){const o=groupObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
+      if(still.length){const o=groupObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
       for(const id of moving)drawPieceWorld(G.pieces[id]);}
     ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*dpr*V.z;ctx.shadowOffsetY=2*dpr*V.z;
     for(const ids of tableGroups(drag&&drag.set))drawIds(ids);
@@ -1374,8 +1396,8 @@ function draw(){
     for(const [p,a] of fl){if(done.has(p.id))continue;let o,anc=p;
       if(p.st===1){const ids=G.table.filter(i=>G.pieces[i].g===p.g);ids.forEach(i=>done.add(i));o=ids.length>1?groupObj(ids):null;}
       const OFF=10000;ctx.save();ctx.shadowColor=`rgba(255,226,160,${(a*.85).toFixed(3)})`;ctx.shadowBlur=(10+14*a)*dpr;ctx.shadowOffsetX=OFF*dpr*V.z;ctx.shadowOffsetY=0;
-      if(o){const [x,y]=tweenPos(anc);ctx.drawImage(o.cv,L.bx+(x+o.c0-anc.c)*L.pw-L.t-OFF,L.by+(y+o.r0-anc.r)*L.pw-L.t,o.cv.width/L.res,o.cv.height/L.res);}
-      else{const s2=p.cv.width/L.res,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t-OFF,L.by+y*L.pw-L.t,s2,s2);}
+      if(o){const [x,y]=tweenPos(anc);ctx.drawImage(o.cv,L.bx+(x+o.c0-anc.c)*L.pw-L.t-OFF,L.by+(y+o.r0-anc.r)*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
+      else{const s2=p.cv.width/p.cvr,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t-OFF,L.by+y*L.pw-L.t,s2,s2);}
       ctx.restore();}
   }
   if(G.hl){const a=(now-G.hl.t0)/1000;if(a>3.2)G.hl=null;else{anim=true;const p=G.pieces[G.hl.id],pulse=.55+.45*Math.sin(a*6);
@@ -1465,20 +1487,20 @@ function endPtr(e){
   }
   if(drag&&drag.pid===e.pointerId)dropPiece();
   if(pan&&pan.pid===e.pointerId)pan=null;
-  if(pinch&&ptrs.size<2){pinch=null;clearTimeout(rrT);rrT=setTimeout(()=>{renderPieces();req();},200);}
+  if(pinch&&ptrs.size<2){pinch=null;clearTimeout(rrT);rrT=setTimeout(()=>{renderPieces(true);req();},200);}
   req();
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('wheel',e=>{e.preventDefault();const x=e.clientX,y=e.clientY;
   if(inTray(x,y)){G.scroll=clamp(G.scroll+(e.deltaY||e.deltaX),0,maxScroll());req();return;}
-  const z=clamp(V.z*Math.exp(-e.deltaY*.0015),1,5),[wx,wy]=toWorld(x,y);V.z=z;V.ox=x-wx*z;V.oy=y-wy*z;clampView();req();clearTimeout(rrT);rrT=setTimeout(()=>{renderPieces();req();},250);},{passive:false});
+  const z=clamp(V.z*Math.exp(-e.deltaY*.0015),1,5),[wx,wy]=toWorld(x,y);V.z=z;V.ox=x-wx*z;V.oy=y-wy*z;clampView();req();clearTimeout(rrT);rrT=setTimeout(()=>{renderPieces(true);req();},250);},{passive:false});
 function clampView(){if(V.z<=1.001){V.z=1;V.ox=0;V.oy=0;return;}
   const cx=L.play.x+L.play.w/2,cy=L.play.y+L.play.h/2,mx=L.play.w*.5*V.z,my=L.play.h*.5*V.z;
   V.ox=clamp(V.ox,cx-cx*V.z-mx,cx-cx*V.z+mx);V.oy=clamp(V.oy,cy-cy*V.z-my,cy-cy*V.z+my);}
 const LIFT=1.06,SPAD=26;
 function makeSprite(){
-  const a=G.pieces[drag.id],o=drag.members.length>1?groupObj(drag.members):{cv:a.cv,c0:a.c,r0:a.r};
-  const w=o.cv.width/L.res*V.z*LIFT,h=o.cv.height/L.res*V.z*LIFT,c=$('#dragC'),g=c.getContext('2d');
+  const a=G.pieces[drag.id],o=drag.members.length>1?groupObj(drag.members):{cv:a.cv,c0:a.c,r0:a.r,res:a.cvr};
+  const w=o.cv.width/o.res*V.z*LIFT,h=o.cv.height/o.res*V.z*LIFT,c=$('#dragC'),g=c.getContext('2d');
   c.width=Math.ceil((w+2*SPAD)*dpr);c.height=Math.ceil((h+2*SPAD)*dpr);c.style.width=(w+2*SPAD)+'px';c.style.height=(h+2*SPAD)+'px';
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w+2*SPAD,h+2*SPAD);g.imageSmoothingQuality='high';
   g.shadowColor='rgba(0,0,0,.42)';g.shadowBlur=16*dpr;g.shadowOffsetY=9*dpr;g.drawImage(o.cv,SPAD,SPAD,w,h); // shadow drawn once, not every frame
@@ -1541,10 +1563,17 @@ function clampTable(){let [x0,y0]=toWorld(L.play.x,L.play.y),[x1,y1]=toWorld(L.p
     if(wy1-wy0>y1-y0)dy=y0-wy0;else if(wy0<y0-L.pw*.3)dy=y0-L.pw*.3-wy0;else if(wy1>y1+L.pw*.3)dy=y1+L.pw*.3-wy1;
     if(dx||dy)for(const p of g){p.x+=dx/L.pw;p.y+=dy/L.pw;}}}
 function updateProg(){const n=G.pieces.filter(p=>p.st===2).length;$('#gProg').style.width=(100*n/G.pieces.length)+'%';
-  if(n>(G.nPlaced||0))G.lastPlace=performance.now();G.nPlaced=n;
+  if(n>(G.nPlaced||0)){G.lastPlace=performance.now();milestone(n);}G.nPlaced=n;
   if(G.tut===1&&n>=1){G.tut=2;setTimeout(tutNext,450);}
   // frame finished (all edge pieces placed) → one soft wave of light runs along it
   if(!G.edgeWaved&&G.pieces.every(q=>!q.edge||q.st===2)){G.edgeWaved=true;if(n<G.pieces.length)setTimeout(()=>lightWave(true),180);}}
+// a small cheer at 25 %, 50 % and 75 % — keeps the player going
+function milestone(n){if(!G.ms||G.pieces.length<16||n>=G.pieces.length)return;const pct=100*n/G.pieces.length;
+  for(const m of [75,50,25])if(pct>=m&&!G.ms.includes(m)){[25,50,75].forEach(x=>{if(x<=m&&!G.ms.includes(x))G.ms.push(x);});
+    const el=$('#ms');$('#msP').textContent=m+'%';$('#msT').textContent=t('ms'+m)[Math.random()*t('ms'+m).length|0];
+    el.classList.remove('hide');void el.offsetWidth;el.classList.add('on');$('#gProg').classList.remove('pulse');void $('#gProg').offsetWidth;$('#gProg').classList.add('pulse');
+    Audio.crack(.18);setTimeout(()=>Audio.crack(.14),110);vib([8,50,8]);
+    clearTimeout(milestone.t);milestone.t=setTimeout(()=>{el.classList.remove('on');setTimeout(()=>el.classList.add('hide'),400);},2400);break;}}
 function lightWave(edgesOnly){let path=null;
   if(edgesOnly){path=new Path2D();for(const p of G.pieces)if(p.edge)path.addPath(p.path,new DOMMatrix().translate(L.bx+p.c*L.pw-L.t,L.by+p.r*L.pw-L.t));}
   G.wave={t0:performance.now(),path,d:edgesOnly?1400:1800};if(edgesOnly){Audio.join();vib(10);}req();}
@@ -1600,7 +1629,16 @@ $('#gPeek').onclick=()=>{G.hint=!G.hint;$('#gPeek').classList.toggle('on',G.hint
 $('#gHint').onclick=giveHint;
 $('#gEdge').onclick=()=>{G.edges=!G.edges;$('#gEdge').classList.toggle('on',G.edges);G.scroll=0;toast(G.edges?t('edgeOnly'):t('allPieces'));req();};
 $('#gMusic').onclick=()=>{prefs.music=!prefs.music;savePrefs();Audio.setMusic(prefs.music);$('#gMusic').classList.toggle('on',prefs.music);toast(prefs.music?t('musicOn'):t('musicOff'));};
-let lastTap=0;cv.addEventListener('pointerup',e=>{const n=performance.now();if(n-lastTap<300&&V.z>1&&inPlay(e.clientX,e.clientY)&&!drag){V.z=1;V.ox=0;V.oy=0;renderPieces();req();}lastTap=n;});
+// double-tap resets zoom — only real taps count: one finger, quick, not moved, never the fingers lifting after a pinch
+let lastTap=null,gest={multi:false,down:null};
+cv.addEventListener('pointerdown',e=>{if(ptrs.size>=1)gest.multi=true;if(ptrs.size===0)gest.down={t:performance.now(),x:e.clientX,y:e.clientY,moved:false};},true);
+cv.addEventListener('pointermove',e=>{if(gest.down&&Math.hypot(e.clientX-gest.down.x,e.clientY-gest.down.y)>10)gest.down.moved=true;},true);
+cv.addEventListener('pointerup',e=>{const n=performance.now(),d=gest.down,single=!gest.multi;
+  const isTap=single&&d&&!d.moved&&n-d.t<250&&!drag&&inPlay(e.clientX,e.clientY);
+  if(isTap&&lastTap&&n-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40&&V.z>1){V.z=1;V.ox=0;V.oy=0;renderPieces(true);req();lastTap=null;}
+  else lastTap=isTap?{t:n,x:e.clientX,y:e.clientY}:null;
+  if(ptrs.size===0){gest.multi=false;gest.down=null;}});
+cv.addEventListener('pointercancel',()=>{if(ptrs.size===0){gest.multi=false;gest.down=null;}});
 $('#dHome').onclick=showHome;
 $('#hGift').onclick=openRewards;
 document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
