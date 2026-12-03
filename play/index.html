@@ -320,6 +320,11 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
 .tkr.big{background:linear-gradient(135deg,rgba(255,201,120,.22),rgba(159,224,200,.12));box-shadow:inset 0 0 0 1px rgba(255,201,120,.4)}
 .tkr.big .tkb svg{color:inherit}
 .tknew{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+#gPeek{position:relative}#gPeek .adb{display:none;position:absolute;right:-3px;top:-3px;font-size:8.5px;font-weight:800;letter-spacing:.3px;background:var(--accent);color:#2a2014;border-radius:6px;padding:1px 3px;line-height:1.3}
+#gPeek.needad .adb{display:block}
+.dimgw{position:relative}.dshare{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dshare svg{width:22px;height:22px}
+.phprice{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}.phprice b{color:var(--accent)}
 /* album bar in pack */
 .alb{display:flex;align-items:center;gap:10px;border-radius:14px;background:rgba(255,255,255,.07);padding:10px 12px;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .alb svg{width:22px;height:22px;color:var(--accent);flex:none}.alb span{flex:1}
@@ -435,6 +440,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.4-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.7c2 .7 3.2 2.5 3.5 5.3"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></symbol>
   <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
@@ -580,7 +586,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
     <div class="gt"><b id="gTitle"></b><span id="gSub"></span><div class="prog"><i id="gProg"></i></div></div>
     <button class="icon" id="gEdge" aria-label="Edge pieces only"><svg class="i"><use href="#i-edge"/></svg></button>
     <button class="icon" id="gHint" aria-label="Hint"><svg class="i"><use href="#i-bulb"/></svg><span class="bdg" id="gHintN">0</span></button>
-    <button class="icon" id="gPeek" aria-label="Show picture"><svg class="i"><use href="#i-eye"/></svg></button>
+    <button class="icon" id="gPeek" aria-label="Show picture"><svg class="i"><use href="#i-eye"/></svg><b class="adb">AD</b></button>
     <button class="icon" id="gMusic" aria-label="Music"><svg class="i"><use href="#i-music"/></svg></button>
     <button class="icon" id="gSet" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
   </div>
@@ -594,7 +600,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
   <div class="row"><button class="btn pri" id="luOk" data-i="gotIt"></button></div></div></div></div>
 <div id="done" class="ov hide">
   <div class="card">
-    <img class="ph" id="dImg" alt="">
+    <div class="dimgw"><img class="ph" id="dImg" alt=""><button class="dshare" id="dShare" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button></div>
     <div class="bd">
       <h3 id="dTitle"></h3>
       <div class="m" id="dInfo"></div>
@@ -612,7 +618,8 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
       <h3 data-i="photoPuzzle"></h3>
       <div class="m" data-i="howMany"></div>
       <div class="chips" id="phChips"><button class="chip" data-n="9">9</button><button class="chip" data-n="16">16</button><button class="chip sel" data-n="32">32</button><button class="chip" data-n="64">64</button><button class="chip" data-n="128">128</button><button class="chip" data-n="256">256</button><button class="chip" data-n="400">400</button></div>
-      <div class="row"><button class="btn" id="phCancel" data-i="cancel"></button><button class="btn pri" id="phGo" data-i="start"></button></div>
+      <div class="phprice" id="phPrice"></div>
+      <div class="row"><button class="btn" id="phCancel" data-i="cancel"></button><button class="btn pri" id="phGo"></button></div>
     </div>
   </div>
 </div>
@@ -738,11 +745,11 @@ const Lib={cat:store.get('ph4_catalog',null),
 };
 
 /* ---------- levels: easy → hard → easy waves, max 128 ---------- */
-const SEQ=[16,32,16,32,64, 32,64,48,96,64, 32,64,96,128,64, 48,96,128,64,32, 96,128,64,96,128, 48,96,128,64,128];
+// most levels are 64 pieces; every 10th level is a big 128-piece one; the first three ease new players in
+const SEQ=Array.from({length:30},(_,i)=>i===0?16:i===1?32:i===2?48:(i+1)%10===0?128:64);
 const GRIDS={9:[3,3],16:[4,4],32:[8,4],48:[8,6],64:[8,8],96:[12,8],128:[16,8],192:[16,12],256:[16,16],300:[20,15],400:[20,20]};
 // levels 31+ come from the online catalogue; piece counts keep waving easy → hard → easy
-const SEQ_MORE=[64,96, 48,96,128,64,96, 128,64,96,128,48, 96,128,64,128,96, 128,64,96,128,64];
-const seqN=i=>i<SEQ.length?SEQ[i]:SEQ_MORE[(i-SEQ.length)%SEQ_MORE.length];
+const seqN=i=>i<SEQ.length?SEQ[i]:((i+1)%10===0?128:64);
 const PAGE=32;
 const LEVELS=(window.LEVEL_DATA||[]).slice(0,SEQ.length).map((d,i)=>Object.assign({n:SEQ[i]},d));
 const BASE_LEVELS=LEVELS.length;
@@ -894,6 +901,8 @@ const PRODUCTS={
   clubM:{id:'club_monthly',price:'$2.99 / month',sub:true,grant(){prog.club=Math.max(Date.now(),prog.club)+30*864e5;}},
   clubY:{id:'club_yearly',price:'$19.99 / year',sub:true,grant(){prog.club=Math.max(Date.now(),prog.club)+365*864e5;}},
   noads:{id:'remove_ads',price:'$2.99',once:true,grant(){prefs.noAds=true;savePrefs();}}};
+// own-photo puzzles after the free one each month: $0.01 per piece (one Play product per size)
+for(const n of [9,16,32,64,128,256,400])PRODUCTS['photo'+n]={id:'photo_puzzle_'+n,price:'$'+(n*.01).toFixed(2),grant(){startPhoto();}};
 function refreshAll(){saveProg();syncHints();if(!$('#shopOv').classList.contains('hide'))buildShop();if(!$('#rewOv').classList.contains('hide'))buildRewards();if(!G.active)buildHome();}
 function ask(title,msg,btns){$('#askT').textContent=title;$('#askM').textContent=msg;const b=$('#askB');b.innerHTML='';
   for(const [lab,fn,pri] of btns){const e=document.createElement('button');e.className='btn'+(pri?' pri':'');e.textContent=lab;e.onclick=()=>{$('#askOv').classList.add('hide');fn&&fn();};b.appendChild(e);}
@@ -926,8 +935,28 @@ function redeem(){const c=$('#shIn').value.trim().toUpperCase();
   if(prog.redeemed){toast(t('codeUsed'));return;}
   if(c.length!==6||c===prog.code||[...c].some(ch=>!CA.includes(ch))||ckc(c.slice(0,5))!==c[5]){toast(t('codeBad'));return;}
   prog.redeemed=c;prog.keys++;$('#shIn').value='';refreshAll();toast(t('codeOk'));vib([15,40,15]);}
+/* share: native Android share sheet (small helper in MainActivity), the web share sheet, or a download */
+const STORE_URL='https://play.google.com/store/apps/details?id=com.puzzleharbor.game';
+function nativeShare(){const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;try{return C.Plugins.PHShare||(C.registerPlugin&&C.registerPlugin('PHShare'));}catch(_){return null;}}
+async function shareImage(canvas,text){const data=canvas.toDataURL('image/jpeg',.9);const N=nativeShare();
+  try{if(N){await N.share({data:data.split(',')[1],text,name:'puzzle-harbor.jpg'});return;}
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9)),file=new File([blob],'puzzle-harbor.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return;}
+    const a=document.createElement('a');a.href=data;a.download='puzzle-harbor.jpg';a.click();toast(t('saved'));}catch(e){if(e&&e.name!=='AbortError')toast(t('shareFail'));}}
+function shareCard(){try{shareCard0();}catch(_){toast(t('shareFail'));}}
+function shareCard0(){const it=G.lastWin;if(!it||!it.img)return;
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1d3550');bg.addColorStop(1,'#0e1b2c');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const im=it.img,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,box=W-120,s=Math.min(box/iw,860/ih),dw=iw*s,dh=ih*s,dx=(W-dw)/2,dy=170+(860-dh)/2;
+  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#000';g.fillRect(dx,dy,dw,dh);g.restore();g.drawImage(im,dx,dy,dw,dh);
+  g.textAlign='center';g.fillStyle='#ffc978';g.font='800 64px system-ui,sans-serif';g.fillText('Puzzle Harbor',W/2,110);
+  g.fillStyle='#fff';g.font='700 50px system-ui,sans-serif';g.fillText(t('shareSolved',it.n),W/2,1135);
+  g.fillStyle='rgba(255,255,255,.7)';g.font='500 38px system-ui,sans-serif';g.fillText(`⏱ ${it.time}${it.title&&it.kind!=='photo'?' · '+it.title:''}`,W/2,1200);
+  g.fillStyle='#9fe0c8';g.font='600 34px system-ui,sans-serif';g.fillText(t('shareCta'),W/2,1280);
+  shareImage(c,t('shareText2',it.n,it.time)+' '+STORE_URL);}
+$('#dShare').onclick=shareCard;
 async function shareCode(){const txt=t('shareText',myCode())+' https://play.google.com/store/apps/details?id=com.puzzleharbor.game';
-  try{const SP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;if(SP){await SP.share({text:txt});return;}if(navigator.share){await navigator.share({text:txt});return;}}catch(_){return;}
+  try{const N=nativeShare();if(N){await N.share({text:txt});return;}if(navigator.share){await navigator.share({text:txt});return;}}catch(_){return;}
   try{await navigator.clipboard.writeText(txt);toast(t('copied'));}catch(_){toast(txt);}}
 function buildShop(){
   $('#shWallet').textContent=`${isClub()?t('unlimited'):t('hintsLeft',prog.hints)} · ${t('keysN',prog.keys)}`;
@@ -1336,13 +1365,13 @@ function startPuzzle(it,img){
   else{G.tray=G.pieces.map(p=>p.id);for(let k=G.tray.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[G.tray[k],G.tray[j]]=[G.tray[j],G.tray[k]];}G.table=[];}
   // one golden piece per puzzle (16+ pieces): kept in the save so it doesn't move around
   G.gold=saved?(saved.gold!=null?saved.gold:-1):(G.pieces.length>=16&&it.kind!=='photo'?G.pieces[Math.random()*G.pieces.length|0].id:-1);
-  if(G.gold>=0&&G.pieces[G.gold].st===2)G.gold=-1;G.combo=0;G.cLast=0;taskAdd('start');
+  if(G.gold>=0&&G.pieces[G.gold].st===2)G.gold=-1;G.combo=0;G.cLast=0;G.comboHint=saved?saved.ch||0:0;G.peek=saved?!!saved.pk:false;taskAdd('start');
   $('#gTitle').textContent=it.mystery?t('mystery'):it.title;$('#gSub').textContent=it.sub;
-  ['#gPeek','#gEdge'].forEach(s=>$(s).classList.remove('on'));$('#gPeek').classList.toggle('hide',!!it.mystery);$('#gMusic').classList.toggle('on',prefs.music);
+  ['#gPeek','#gEdge'].forEach(s=>$(s).classList.remove('on'));setTimeout(syncPeek,0);$('#gPeek').classList.toggle('hide',!!it.mystery);$('#gMusic').classList.toggle('on',prefs.music);
   show('#game');
   G.wave=null;G.edgeWaved=G.pieces.every(q=>!q.edge||q.st===2);
   {const f=G.pieces.filter(q=>q.st===2).length/G.pieces.length;G.ms=[25,50,75].filter(m=>f*100>=m);}
-  G.board=null;layout();renderPieces();clampTable();updateProg();req();
+  G.board=null;G.still=null;G.stillNext=null;layout();renderPieces();clampTable();updateProg();req();
   $('#loading').classList.add('hide');G.t0=performance.now();G.lastPlace=G.t0;G.tut=0;
   if(!prefs.tutDone&&prefs.exp&&G.pieces.every(p=>p.st===0))setTimeout(tutStart,800);
 }
@@ -1426,6 +1455,10 @@ function groupCanvas(ids){
   let c0=1e9,r0=1e9,c1=-1,r1=-1;for(const p of ps){c0=Math.min(c0,p.c);r0=Math.min(r0,p.r);c1=Math.max(c1,p.c);r1=Math.max(r1,p.r);}
   const w=(c1-c0+1)*pw+2*T,h=(r1-r0+1)*pw+2*T,res=Math.max(.5,Math.min(L.res,MAXSIDE/Math.max(w,h))),c=document.createElement('canvas');c.width=Math.ceil(w*res);c.height=Math.ceil(h*res);
   const g=c.getContext('2d');g.setTransform(res,0,0,res,0,0);g.imageSmoothingQuality='high';
+  paintGroup(g,ps,c0,r0,w,h,res,ids.length===1&&ids[0]===G.gold);return {cv:c,c0,r0,res};
+}
+function paintGroup(g,ps,c0,r0,w,h,res,gold){
+  const pw=L.pw,T=L.t;
   const U=new Path2D();for(const p of ps)U.addPath(p.path,new DOMMatrix().translate((p.c-c0)*pw,(p.r-r0)*pw));
   g.save();g.clip(U);g.drawImage(G.board,T-c0*pw,T-r0*pw,L.W,L.H);
   // ring = everything outside the union (reverse-wound frame + same-wound pieces, non-zero rule) → inner shadows fall only along the outer edge
@@ -1434,9 +1467,33 @@ function groupCanvas(ids){
   g.shadowBlur=lw*2.4*res;g.shadowColor='rgba(255,255,255,.55)';g.shadowOffsetX=lw*1.1*res;g.shadowOffsetY=lw*1.1*res;g.fill(ring);
   g.shadowColor='rgba(0,0,0,.5)';g.shadowOffsetX=-lw*1.1*res;g.shadowOffsetY=-lw*1.1*res;g.fill(ring);
   g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=lw*.9*res;g.shadowOffsetX=0;g.shadowOffsetY=0;g.fill(ring);
-  if(ids.length===1&&ids[0]===G.gold){g.shadowColor='rgba(255,196,60,1)';g.shadowBlur=lw*5*res;g.fill(ring);g.fill(ring);g.shadowColor='rgba(255,240,180,.9)';g.shadowBlur=lw*1.6*res;g.fill(ring);}
-  g.restore();return {cv:c,c0,r0,res};
+  if(gold){g.shadowColor='rgba(255,196,60,1)';g.shadowBlur=lw*5*res;g.fill(ring);g.fill(ring);g.shadowColor='rgba(255,240,180,.9)';g.shadowBlur=lw*1.6*res;g.fill(ring);}
+  g.restore();
 }
+/* pieces already in place: one board-sized image that is only re-painted around newly placed pieces
+   (redrawing the whole thing on every placement froze big puzzles); after a zoom it is rebuilt a few rows per frame */
+function stillRegion(S,ra,rb,ca,cb){
+  const pw=L.pw,T=L.t,res=S.res,g=S.cv.getContext('2d');ra=Math.max(0,ra);ca=Math.max(0,ca);rb=Math.min(G.rows-1,rb);cb=Math.min(G.cols-1,cb);if(ra>rb||ca>cb)return;
+  const x0=Math.floor((ca?T+ca*pw:0)*res),y0=Math.floor((ra?T+ra*pw:0)*res),x1=cb===G.cols-1?S.cv.width:Math.floor((T+(cb+1)*pw)*res),y1=rb===G.rows-1?S.cv.height:Math.floor((T+(rb+1)*pw)*res);
+  const ps=[];for(const id of S.set){const p=G.pieces[id];if(p.r>=ra-1&&p.r<=rb+1&&p.c>=ca-1&&p.c<=cb+1)ps.push(p);}
+  g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(x0,y0,x1-x0,y1-y0);g.clip();g.clearRect(x0,y0,x1-x0,y1-y0);
+  if(ps.length){g.setTransform(res,0,0,res,0,0);g.imageSmoothingQuality='high';paintGroup(g,ps,0,0,S.w,S.h,res,false);}
+  g.restore();}
+function newStill(ids){const pw=L.pw,T=L.t,w=G.cols*pw+2*T,h=G.rows*pw+2*T,res=Math.max(.5,Math.min(L.res,MAXSIDE/Math.max(w,h))),cv=document.createElement('canvas');
+  cv.width=Math.ceil(w*res);cv.height=Math.ceil(h*res);return {cv,c0:0,r0:0,res,pw,w,h,set:new Set(ids),row:0};}
+function stillPatch(S,ids){const add=ids.filter(i=>!S.set.has(i));if(!add.length)return;let ra=1e9,rb=-1,ca=1e9,cb=-1;
+  for(const i of add){const p=G.pieces[i];S.set.add(i);ra=Math.min(ra,p.r);rb=Math.max(rb,p.r);ca=Math.min(ca,p.c);cb=Math.max(cb,p.c);}
+  stillRegion(S,ra-1,rb+1,ca-1,cb+1);}
+function stillObj(ids){let S=G.still;const want=newStill;
+  const pw=L.pw,T=L.t,res=Math.max(.5,Math.min(L.res,MAXSIDE/Math.max(G.cols*pw+2*T,G.rows*pw+2*T)));
+  if(!S||S.pw!==pw||ids.length<S.set.size){S=G.still=want(ids);stillRegion(S,0,G.rows-1,0,G.cols-1);S.row=G.rows;G.stillNext=null;return S;}
+  stillPatch(S,ids);
+  if(Math.abs(S.res-res)>.01){let N=G.stillNext;if(!N||Math.abs(N.res-res)>.01)N=G.stillNext=want(ids);
+    stillPatch(N,ids);const t0=performance.now();while(N.row<G.rows&&performance.now()-t0<7){stillRegion(N,N.row,N.row+1,0,G.cols-1);N.row+=2;}
+    if(N.row>=G.rows){G.still=N;G.stillNext=null;return N;}stillAgain=true;}
+  else G.stillNext=null;
+  return S;}
+let stillAgain=false;
 function groupObj(ids){const key=ids.slice().sort((a,b)=>a-b).join(',');let o=G.gcache.get(key);
   if(!o){if(G.gcache.size>300)G.gcache.clear();o=groupCanvas(ids);G.gcache.set(key,o);}return o;}
 // draw a group at the position of its anchor piece (follows the anchor's tween)
@@ -1473,19 +1530,19 @@ function draw(){
     ctx.save();ctx.beginPath();ctx.rect(L.play.x,L.play.y-8,L.play.w,L.play.h+8);ctx.clip();
     ctx.setTransform(dpr*V.z,0,0,dpr*V.z,dpr*V.ox,dpr*V.oy);
     // sharp-cornered board exactly the size of the picture, a little background visible around it
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=24*dpr*V.z;ctx.shadowOffsetY=6*dpr*V.z;
+    ctx.save();const zs=Math.min(V.z,1.5);ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=24*dpr*zs;ctx.shadowOffsetY=6*dpr*zs;
     ctx.fillStyle='rgba(8,14,26,.45)';ctx.fillRect(L.bx,L.by,L.W,L.H);ctx.restore();
     ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1/V.z;ctx.strokeRect(L.bx-.5/V.z,L.by-.5/V.z,L.W+1/V.z,L.H+1/V.z);
     if(G.hint){ctx.globalAlpha=.35;ctx.drawImage(G.board,L.bx,L.by,L.W,L.H);ctx.globalAlpha=1;}
     if(G.done&&!tweening)ctx.drawImage(G.board,L.bx,L.by,L.W,L.H); // finished: the clean picture, no seams
     else{ // everything already on its place = one seamless image
       const still=[],moving=[];for(const p of G.pieces)if(p.st===2)(p.an?moving:still).push(p.id);
-      if(still.length){const o=groupObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
+      if(still.length){const o=stillObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
       for(const id of moving)drawPieceWorld(G.pieces[id]);}
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*dpr*V.z;ctx.shadowOffsetY=2*dpr*V.z;
+    ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*dpr*zs;ctx.shadowOffsetY=2*dpr*zs;
     for(const ids of tableGroups(drag&&drag.set))drawIds(ids);
     ctx.restore();
-    ctx.restore();ctx=ctx0;layerOK=!!drag;}
+    ctx.restore();ctx=ctx0;layerOK=!!drag;if(stillAgain){stillAgain=false;anim=true;layerOK=false;}}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(layer,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.save();ctx.beginPath();ctx.rect(L.play.x,L.play.y-8,L.play.w,L.play.h+8);ctx.clip();
@@ -1662,7 +1719,7 @@ function dropPiece(){
   }
   clampTable();saveGame();req();
 }
-function clampTable(){let [x0,y0]=toWorld(L.play.x,L.play.y),[x1,y1]=toWorld(L.play.x+L.play.w,L.play.y+L.play.h);if(prefs.lock){x0=L.bx+L.pw*.3;y0=L.by+L.pw*.3;x1=L.bx+L.W-L.pw*.3;y1=L.by+L.H-L.pw*.3;}
+function clampTable(){let x0=L.play.x,y0=L.play.y,x1=L.play.x+L.play.w,y1=L.play.y+L.play.h; // whole table (zoom 1), not the zoomed viewif(prefs.lock){x0=L.bx+L.pw*.3;y0=L.by+L.pw*.3;x1=L.bx+L.W-L.pw*.3;y1=L.by+L.H-L.pw*.3;}
   const groups={};for(const id of G.table){const p=G.pieces[id];(groups[p.g]=groups[p.g]||[]).push(p);}
   for(const k in groups){const g=groups[k];
     let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;for(const p of g){mnx=Math.min(mnx,p.x);mny=Math.min(mny,p.y);mxx=Math.max(mxx,p.x+1);mxy=Math.max(mxy,p.y+1);}
@@ -1699,7 +1756,8 @@ function fxSparks(x,y,n){const fx=$('#fx');for(let i=0;i<n;i++){const d=document
 function comboHit(p){const now=performance.now();G.combo=now-(G.cLast||0)<COMBO_MS?G.combo+1:1;G.cLast=now;const n=G.combo;
   if(n>=2){const [x,y]=scrOf(p);fxText(x,y,'×'+n,n>=5);fxSparks(x,y,Math.min(4+n*2,18));
     if(n===5)taskAdd('combo');
-    if(n===5||n===10){const h=n===5?1:2;prog.hints+=h;saveProg();syncHints();setTimeout(()=>banner('×'+n,t(n===5?'combo5':'combo10')),300);}}
+    if(n===5)setTimeout(()=>banner('×5',t('combo5')),300);
+    if(n===10){const give=!G.comboHint;if(give){G.comboHint=1;prog.hints++;saveProg();syncHints();}setTimeout(()=>banner('×10',t(give?'combo10':'combo10b')),300);}}
   return {n,rate:Math.min(1+(n-1)*.07,1.7)};}
 /* ---------- golden piece: a little treasure in every puzzle ---------- */
 function goldReward(p){const r=Math.random();let txt;
@@ -1723,7 +1781,7 @@ function lightWave(edgesOnly){let path=null;
 function elapsedNow(){return G.elapsed+(G.t0?(performance.now()-G.t0)/1000:0);}
 function saveGame(){if(!G.active||G.done||G.kind==='photo')return;const el=elapsedNow();G.elapsed=el;G.t0=performance.now();
   if(!G.pieces.some(p=>p.st))return; // nothing moved yet: don't list it under "My puzzles"
-  store.set('ph4_'+G.key,{meta:G.it,at:Date.now(),cols:G.cols,rows:G.rows,eh:G.eh,ev:G.ev,elapsed:el,tray:G.tray,table:G.table,gold:G.gold,p:G.pieces.map(p=>[p.st,+p.x.toFixed(4),+p.y.toFixed(4),p.g])});}
+  store.set('ph4_'+G.key,{meta:G.it,at:Date.now(),cols:G.cols,rows:G.rows,eh:G.eh,ev:G.ev,elapsed:el,tray:G.tray,table:G.table,gold:G.gold,ch:G.comboHint||0,pk:G.peek?1:0,p:G.pieces.map(p=>[p.st,+p.x.toFixed(4),+p.y.toFixed(4),p.g])});}
 function win(){
   G.done=true;layerOK=false;req();const tm=elapsedNow(),it=G.it;store.del('ph4_'+G.key);
   if(it.kind==='level'){const b=prog.done[it.i];prog.done[it.i]={t:b?Math.min(b.t,tm):tm};lvPage=null;}
@@ -1733,6 +1791,7 @@ function win(){
   taskAdd('solve');if(it.kind==='daily')taskAdd('daily');
   const xpN=Math.round(G.pieces.length*(it.kind==='daily'?1.5:it.kind==='photo'?.5:1)),xr=gainXp(xpN);
   saveProg();Audio.fanfare();vib([20,60,20]);
+  G.lastWin={img:G.board,n:G.pieces.length,time:fmt(tm),title:it.title,kind:it.kind};
   const lines=t('wins');
   $('#dTitle').textContent=it.kind==='daily'?`${t('dailySolved')}${streak()>1?` · ${t('inRow',streak())}`:''}`:(it.mystery?it.title:lines[Math.random()*lines.length|0]);
   $('#dImg').src=it.kind==='photo'?it.img:(it.remote===false?(it.hero||it.thumb):Lib.url(it.hero||it.thumb));
@@ -1765,16 +1824,26 @@ let photoUrl=null,photoN=32;
 $('#photoFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);
-  $('#phPrev').src=photoUrl;$('#photoOv').classList.remove('hide');e.target.value='';
+  $('#phPrev').src=photoUrl;syncPhotoPrice();$('#photoOv').classList.remove('hide');e.target.value='';
 });
-document.querySelectorAll('#phChips .chip').forEach(b=>b.onclick=()=>{photoN=+b.dataset.n;document.querySelectorAll('#phChips .chip').forEach(x=>x.classList.toggle('sel',x===b));});
+const monthStr=()=>dayStr().slice(0,7),photoFreeNow=()=>prog.photoFree!==monthStr();
+const photoPrice=n=>'$'+(n*.01).toFixed(2);
+function syncPhotoPrice(){const free=photoFreeNow();$('#phGo').textContent=free?t('start'):`${t('start')} · ${photoPrice(photoN)}`;
+  $('#phPrice').innerHTML=free?`<b>${esc(t('photoFree'))}</b>`:esc(t('photoPaid',photoPrice(photoN)));}
+document.querySelectorAll('#phChips .chip').forEach(b=>b.onclick=()=>{photoN=+b.dataset.n;document.querySelectorAll('#phChips .chip').forEach(x=>x.classList.toggle('sel',x===b));syncPhotoPrice();});
 $('#phCancel').onclick=()=>$('#photoOv').classList.add('hide');
-$('#phGo').onclick=()=>{$('#photoOv').classList.add('hide');
-  playItem({key:'photo',kind:'photo',title:t('yourPhoto'),by:'',img:photoUrl,thumb:photoUrl,remote:false,n:photoN,sub:`${t('yourPhoto')} · ${t('pieces',photoN)}`});};
+function startPhoto(){$('#photoOv').classList.add('hide');
+  playItem({key:'photo',kind:'photo',title:t('yourPhoto'),by:'',img:photoUrl,thumb:photoUrl,remote:false,n:photoN,sub:`${t('yourPhoto')} · ${t('pieces',photoN)}`});}
+$('#phGo').onclick=()=>{if(photoFreeNow()){prog.photoFree=monthStr();saveProg();startPhoto();return;}
+  buy('photo'+photoN);};
 
 /* ---------- buttons ---------- */
 $('#gBack').onclick=()=>{saveGame();if(G.kind==='pack'){const pk=findPack(G.it.pack);G.active=false;if(pk){showPack(pk);return;}}showHome();};
-$('#gPeek').onclick=()=>{G.hint=!G.hint;$('#gPeek').classList.toggle('on',G.hint);req();};
+const peekFree=()=>G.peek||G.tut||isClub()||G.kind==='photo';
+function syncPeek(){$('#gPeek').classList.toggle('needad',!peekFree());}
+$('#gPeek').onclick=()=>{
+  if(!G.hint&&!peekFree()){ask(t('peekT'),t('peekMsg'),[[t('watchAd'),()=>showRewarded(()=>{G.peek=true;saveGame();syncPeek();G.hint=true;$('#gPeek').classList.add('on');req();}),true],[t('cancel')]]);return;}
+  G.hint=!G.hint;$('#gPeek').classList.toggle('on',G.hint);req();};
 $('#gHint').onclick=giveHint;
 $('#gEdge').onclick=()=>{G.edges=!G.edges;$('#gEdge').classList.toggle('on',G.edges);G.scroll=0;toast(G.edges?t('edgeOnly'):t('allPieces'));req();};
 $('#gMusic').onclick=()=>{prefs.music=!prefs.music;savePrefs();Audio.setMusic(prefs.music);$('#gMusic').classList.toggle('on',prefs.music);toast(prefs.music?t('musicOn'):t('musicOff'));};
