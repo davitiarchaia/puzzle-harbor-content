@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A puzzle for you · Puzzle Harbor</title>
+<meta property="og:title" content="A jigsaw puzzle for you 🧩">
+<meta property="og:description" content="A friend made you a puzzle in Puzzle Harbor. Tap to solve it.">
+<meta name="theme-color" content="#1b2a44">
+<style>
+:root{--ink:#f4efe6;--muted:#b9c4d6;--accent:#ffc978;--accent2:#9fe0c8}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#2a4568 0%,#14223a 55%,#0c1626 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:400px;text-align:center}
+.brand{font-weight:800;font-size:22px;color:var(--accent);letter-spacing:.3px}
+.pic{position:relative;margin:22px auto 18px;width:240px;height:240px;border-radius:22px;overflow:hidden;background:#1f3150;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pic img{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(1.1);transform:scale(1.15);opacity:0;transition:opacity .6s}
+.pic img.on{opacity:1}
+.pic svg{position:absolute;inset:0;margin:auto;width:84px;height:84px;color:rgba(255,255,255,.92);filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+h1{font-size:25px;margin:0 0 8px}p{color:var(--muted);margin:0 0 22px;font-size:15.5px;line-height:1.45}
+a.btn{display:block;text-decoration:none;font-weight:800;font-size:17px;border-radius:16px;padding:15px 18px;margin:10px 0}
+a.pri{background:var(--accent);color:#2a2014}a.sec{background:rgba(255,255,255,.1);color:var(--ink)}
+.small{font-size:12.5px;color:var(--muted);margin-top:16px}
+.hide{display:none!important}
+</style></head>
+<body><div class="card">
+  <div class="brand">Puzzle Harbor</div>
+  <div class="pic"><img id="pv" alt=""><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3a2 2 0 0 1 4 0v1h4a1 1 0 0 1 1 1v4h1a2 2 0 0 1 0 4h-1v5a1 1 0 0 1-1 1h-4v-1a2 2 0 0 0-4 0v1H6a1 1 0 0 1-1-1v-4H4a2 2 0 0 1 0-4h1V5a1 1 0 0 1 1-1h4z"/></svg></div>
+  <h1 id="t"></h1><p id="d"></p>
+  <a class="btn pri hide" id="open"></a>
+  <a class="btn pri hide" id="web"></a>
+  <a class="btn sec" id="store"></a>
+  <div class="small" id="s"></div>
+</div>
+<script>
+// Same storage as the game (filled in when the cloud project is ready); used only for the blurred preview.
+const GIFT={url:'https://zujrcbtyuajqcztlcmoz.supabase.co'};
+const L={
+ en:{t:'A puzzle for you!',d:n=>`A friend made you a ${n}-piece jigsaw puzzle. The picture stays a surprise until you solve it.`,open:'Open in Puzzle Harbor',web:'Play in your browser',store:'Get Puzzle Harbor on Google Play',s:'Already installed? Tap “Open in Puzzle Harbor”.',bad:'This link is not complete.'},
+ ka:{t:'თავსატეხი შენთვის!',d:n=>`მეგობარმა შენთვის ${n}-ნაწილიანი ფაზლი გააკეთა. სურათი სიურპრიზია, სანამ არ ააწყობ.`,open:'გახსენი Puzzle Harbor-ში',web:'ითამაშე ბრაუზერში',store:'ჩამოტვირთე Puzzle Harbor Google Play-დან',s:'უკვე გაქვს? დააჭირე „გახსენი Puzzle Harbor-ში“.',bad:'ეს ბმული არასრულია.'},
+ ru:{t:'Пазл для тебя!',d:n=>`Друг сделал для тебя пазл из ${n} деталей. Картинка — сюрприз, пока ты её не соберёшь.`,open:'Открыть в Puzzle Harbor',web:'Играть в браузере',store:'Скачать Puzzle Harbor в Google Play',s:'Игра уже установлена? Нажмите «Открыть в Puzzle Harbor».',bad:'Ссылка неполная.'},
+ tr:{t:'Sana bir yapboz!',d:n=>`Bir arkadaşın sana ${n} parçalık bir yapboz hazırladı. Resim, çözene kadar sürpriz.`,open:'Puzzle Harbor’da aç',web:'Tarayıcıda oyna',store:'Puzzle Harbor’u Google Play’den indir',s:'Zaten yüklü mü? “Puzzle Harbor’da aç”a dokun.',bad:'Bu bağlantı eksik.'},
+ de:{t:'Ein Puzzle für dich!',d:n=>`Ein Freund hat dir ein ${n}-Teile-Puzzle gemacht. Das Bild bleibt eine Überraschung, bis du es löst.`,open:'In Puzzle Harbor öffnen',web:'Im Browser spielen',store:'Puzzle Harbor bei Google Play laden',s:'Schon installiert? Tippe auf „In Puzzle Harbor öffnen“.',bad:'Dieser Link ist unvollständig.'},
+ es:{t:'¡Un puzle para ti!',d:n=>`Un amigo te hizo un puzle de ${n} piezas. La imagen es una sorpresa hasta que lo resuelvas.`,open:'Abrir en Puzzle Harbor',web:'Jugar en el navegador',store:'Descargar Puzzle Harbor en Google Play',s:'¿Ya lo tienes? Toca “Abrir en Puzzle Harbor”.',bad:'Este enlace está incompleto.'},
+ fr:{t:'Un puzzle pour toi !',d:n=>`Un ami t’a fait un puzzle de ${n} pièces. L’image reste une surprise jusqu’à ce que tu le résolves.`,open:'Ouvrir dans Puzzle Harbor',web:'Jouer dans le navigateur',store:'Télécharger Puzzle Harbor sur Google Play',s:'Déjà installé ? Touchez « Ouvrir dans Puzzle Harbor ».',bad:'Ce lien est incomplet.'}};
+const lang=(navigator.language||'en').slice(0,2),T=L[lang]||L.en,$=s=>document.getElementById(s);
+const q=new URLSearchParams(location.search),g=(q.get('g')||'').toUpperCase(),okId=/^[A-Z0-9]{8,20}$/.test(g);
+const n=[9,16,32,64,128,256,400].includes(+q.get('n'))?+q.get('n'):64;
+const PKG='com.puzzleharbor.game',ref=encodeURIComponent(`g=${g}&n=${n}`);
+const storeUrl=`https://play.google.com/store/apps/details?id=${PKG}${okId?'&referrer='+ref:''}`;
+const android=/Android/i.test(navigator.userAgent);
+$('t').textContent=T.t;$('d').textContent=okId?T.d(n):T.bad;$('store').textContent=T.store;$('store').href=storeUrl;
+if(okId){
+  const appUrl=`intent://g?g=${g}&n=${n}#Intent;scheme=puzzleharbor;package=${PKG};S.browser_fallback_url=${encodeURIComponent(storeUrl)};end`;
+  const webUrl=`../play/?g=${g}&n=${n}`;
+  $('open').textContent=T.open;$('open').href=appUrl;$('web').textContent=T.web;$('web').href=webUrl;
+  if(android){$('open').classList.remove('hide');$('s').textContent=T.s;setTimeout(()=>{location.href=appUrl;},400);}
+  else{$('web').classList.remove('hide');}
+  if(GIFT.url){const im=$('pv');im.onload=()=>im.classList.add('on');im.src=`${GIFT.url}/storage/v1/object/public/gifts/${g}.jpg`;}
+}
+</script>
+</body></html>

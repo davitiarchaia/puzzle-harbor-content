@@ -619,7 +619,7 @@ h2 .sm{font-weight:700;color:var(--accent);margin-left:6px;font-size:13px}
       <div class="m" data-i="howMany"></div>
       <div class="chips" id="phChips"><button class="chip" data-n="9">9</button><button class="chip" data-n="16">16</button><button class="chip sel" data-n="32">32</button><button class="chip" data-n="64">64</button><button class="chip" data-n="128">128</button><button class="chip" data-n="256">256</button><button class="chip" data-n="400">400</button></div>
       <div class="phprice" id="phPrice"></div>
-      <div class="row"><button class="btn" id="phCancel" data-i="cancel"></button><button class="btn pri" id="phGo"></button></div>
+      <div class="row"><button class="btn" id="phCancel" data-i="cancel"></button><button class="btn" id="phSend"><svg class="i" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><use href="#i-share"/></svg><span data-i="sendFriend"></span></button><button class="btn pri" id="phGo"></button></div>
     </div>
   </div>
 </div>
@@ -902,7 +902,9 @@ const PRODUCTS={
   clubY:{id:'club_yearly',price:'$19.99 / year',sub:true,grant(){prog.club=Math.max(Date.now(),prog.club)+365*864e5;}},
   noads:{id:'remove_ads',price:'$2.99',once:true,grant(){prefs.noAds=true;savePrefs();}}};
 // own-photo puzzles after the free one each month: $0.01 per piece (one Play product per size)
-for(const n of [9,16,32,64,128,256,400])PRODUCTS['photo'+n]={id:'photo_puzzle_'+n,price:'$'+(n*.01).toFixed(2),grant(){startPhoto();}};
+// Google Play's lowest price is used as a floor, so small sizes cost $0.99
+const PHOTO_MIN=.99,photoUsd=n=>Math.max(PHOTO_MIN,n*.01);
+for(const n of [9,16,32,64,128,256,400])PRODUCTS['photo'+n]={id:'photo_puzzle_'+n,price:'$'+photoUsd(n).toFixed(2),grant(){photoAfterPay();}};
 function refreshAll(){saveProg();syncHints();if(!$('#shopOv').classList.contains('hide'))buildShop();if(!$('#rewOv').classList.contains('hide'))buildRewards();if(!G.active)buildHome();}
 function ask(title,msg,btns){$('#askT').textContent=title;$('#askM').textContent=msg;const b=$('#askB');b.innerHTML='';
   for(const [lab,fn,pri] of btns){const e=document.createElement('button');e.className='btn'+(pri?' pri':'');e.textContent=lab;e.onclick=()=>{$('#askOv').classList.add('hide');fn&&fn();};b.appendChild(e);}
@@ -1827,15 +1829,48 @@ $('#photoFile').addEventListener('change',e=>{
   $('#phPrev').src=photoUrl;syncPhotoPrice();$('#photoOv').classList.remove('hide');e.target.value='';
 });
 const monthStr=()=>dayStr().slice(0,7),photoFreeNow=()=>prog.photoFree!==monthStr();
-const photoPrice=n=>'$'+(n*.01).toFixed(2);
+const photoPrice=n=>'$'+photoUsd(n).toFixed(2);
 function syncPhotoPrice(){const free=photoFreeNow();$('#phGo').textContent=free?t('start'):`${t('start')} · ${photoPrice(photoN)}`;
   $('#phPrice').innerHTML=free?`<b>${esc(t('photoFree'))}</b>`:esc(t('photoPaid',photoPrice(photoN)));}
 document.querySelectorAll('#phChips .chip').forEach(b=>b.onclick=()=>{photoN=+b.dataset.n;document.querySelectorAll('#phChips .chip').forEach(x=>x.classList.toggle('sel',x===b));syncPhotoPrice();});
 $('#phCancel').onclick=()=>$('#photoOv').classList.add('hide');
-function startPhoto(){$('#photoOv').classList.add('hide');
+function startPhoto(){photoMode='play';$('#photoOv').classList.add('hide');
   playItem({key:'photo',kind:'photo',title:t('yourPhoto'),by:'',img:photoUrl,thumb:photoUrl,remote:false,n:photoN,sub:`${t('yourPhoto')} · ${t('pieces',photoN)}`});}
 $('#phGo').onclick=()=>{if(photoFreeNow()){prog.photoFree=monthStr();saveProg();startPhoto();return;}
-  buy('photo'+photoN);};
+  photoMode='play';buy('photo'+photoN);};
+/* ---------- send a photo puzzle to a friend: the photo is uploaded, the friend gets a link ----------
+   link → small page on GitHub Pages → opens the app (or the Play Store, or the web version on iPhone/PC) */
+const GIFT={url:'https://zujrcbtyuajqcztlcmoz.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1anJjYnR5dWFqcWN6dGxjbW96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODg0NTUsImV4cCI6MjExMTk2NDQ1NX0.mwhqmcrBFaNvUvSbf1F-eR2gagDF_Ek97MvRhH5csrM'}; // Supabase project "puzzle-harbor": public, upload-only 'gifts' bucket (photos auto-deleted after 30 days)
+const GIFT_PAGE='https://davitiarchaia.github.io/puzzle-harbor-content/p/';
+const giftOn=()=>!!(GIFT.url&&GIFT.key);
+let photoMode='play';
+function photoAfterPay(){photoMode==='send'?sendPhoto():startPhoto();}
+$('#phSend').onclick=()=>{if(!giftOn()){toast(t('sendSoon'));return;}
+  if(photoFreeNow()){prog.photoFree=monthStr();saveProg();sendPhoto();return;}
+  photoMode='send';buy('photo'+photoN);};
+function giftId(){let s='';const a=new Uint8Array(14);crypto.getRandomValues(a);for(const v of a)s+=CA[v%CA.length];return s;}
+async function photoJpeg(url,max){const im=new Image();im.src=url;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.86));}
+async function sendPhoto(){$('#photoOv').classList.add('hide');$('#loading').classList.remove('hide');$('#loadMsg').textContent=t('sending');
+  try{const id=giftId(),n=photoN,blob=await photoJpeg(photoUrl,1600);
+    const r=await fetch(`${GIFT.url}/storage/v1/object/gifts/${id}.jpg`,{method:'POST',headers:{apikey:GIFT.key,Authorization:'Bearer '+GIFT.key,'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
+    if(!r.ok)throw new Error('upload '+r.status);
+    $('#loading').classList.add('hide');const link=`${GIFT_PAGE}?g=${id}&n=${n}`;
+    prog.sent=(prog.sent||0)+1;saveProg();
+    const txt=t('giftShare',n)+' '+link,N=nativeShare();
+    try{if(N)await N.share({text:txt});else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast(t('copied'));}}catch(_){}
+  }catch(e){$('#loading').classList.add('hide');toast(t('sendFail'));}}
+/* receiving: puzzleharbor://g?g=ID&n=64 (app link), ?g=ID&n=64 (web), or the Play Store install referrer (first start after installing) */
+function giftFrom(str){if(!str)return null;const m=/(?:^|[?&#\/])g=([A-Z0-9]{8,20})(?:.*?[&]n=(\d+))?/.exec(str);if(!m)return null;
+  const n=[9,16,32,64,128,256,400].includes(+m[2])?+m[2]:64;return {id:m[1],n};}
+async function openGift(g){if(!g)return;if(!giftOn()){toast(t('sendSoon'));return;}
+  if(G.active){saveGame();}
+  $('#loading').classList.remove('hide');$('#loadMsg').textContent=t('giftLoading');
+  try{const r=await fetch(`${GIFT.url}/storage/v1/object/public/gifts/${g.id}.jpg`);if(!r.ok)throw new Error(r.status===404||r.status===400?'gone':'net');
+    const url=URL.createObjectURL(await r.blob());$('#loading').classList.add('hide');
+    playItem({key:'gift-'+g.id,kind:'photo',gift:true,title:t('giftTitle'),by:'',img:url,thumb:url,remote:false,n:g.n,sub:`${t('giftTitle')} · ${t('pieces',g.n)}`});
+  }catch(e){$('#loading').classList.add('hide');toast(e.message==='gone'?t('giftGone'):t('needNet'));}}
 
 /* ---------- buttons ---------- */
 $('#gBack').onclick=()=>{saveGame();if(G.kind==='pack'){const pk=findPack(G.it.pack);G.active=false;if(pk){showPack(pk);return;}}showHome();};
@@ -1904,12 +1939,18 @@ try{const App=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugi
     for(const o of ['#tkOv','#lvUp','#adOv','#askOv','#likedOv','#shopOv','#settings','#photoOv','#calOv','#rewOv'])if(!$(o).classList.contains('hide')){$(o).classList.add('hide');return;}
     if(G.active||!$('#done').classList.contains('hide')){saveGame();showHome();}
     else if(!$('#pack').classList.contains('hide')||!$('#browse').classList.contains('hide'))showHome();else App.exitApp();});}catch(_){}
-window.__G=G;window.__L=L;window.__V=V;window.__dbg={slotPos,visTray,prog:()=>prog,prefs:()=>prefs,setTab,showHome,playDaily,playItem,packItem,openPremium,openLiked,openBrowse:typeof openBrowse!=="undefined"?openBrowse:null,saveGame,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
+window.__G=G;window.__L=L;window.__V=V;window.__dbg={GIFT,giftFrom,openGift,sendPhoto,slotPos,visTray,prog:()=>prog,prefs:()=>prefs,setTab,showHome,playDaily,playItem,packItem,openPremium,openLiked,openBrowse:typeof openBrowse!=="undefined"?openBrowse:null,saveGame,openShop,buy,refreshAll,checkIn,openRewards,win:()=>win(),updateProg,playLevel,giveHint,Lib,todaysDaily,Audio};
 applyBg();applyLang();credits();checkIn();myCode();initBilling();buildHome();
 // existing players skip the first-run question; brand-new players meet Lia first
 if(!prefs.exp&&(Object.keys(prog.done).length||Object.keys(prog.packs).length)){prefs.exp='pro';prefs.tutDone=1;prefs.tourDone=1;savePrefs();}
 const autoRewards=()=>{if((canClaim()||saverOn())&&!G.active&&$('#done').classList.contains('hide')&&prefs.exp&&(prefs.tourDone||prefs.exp==='pro')&&!gOpen())setTimeout(()=>{if(!gOpen())openRewards();},700);};
-if(!prefs.exp)setTimeout(firstRun,500);else if(!homeGuide())autoRewards();
+(async()=>{let g=giftFrom(location.search);const C=window.Capacitor,AppP=C&&C.Plugins&&C.Plugins.App;
+  try{if(!g&&AppP&&AppP.getLaunchUrl){const u=await AppP.getLaunchUrl();g=giftFrom(u&&u.url);}}catch(_){}
+  try{const N=nativeShare();if(!g&&N&&N.referrer&&!prefs.refDone){const r=await Promise.race([N.referrer(),new Promise(res=>setTimeout(()=>res(null),2500))]);
+    if(r){prefs.refDone=1;savePrefs();g=giftFrom('?'+decodeURIComponent(r.referrer||''));}}}catch(_){}
+  try{if(AppP)AppP.addListener('appUrlOpen',e=>openGift(giftFrom(e&&e.url)));}catch(_){}
+  if(g){if(history.replaceState&&location.search)history.replaceState(null,'',location.pathname);openGift(g);return;}
+  if(!prefs.exp)setTimeout(firstRun,500);else if(!homeGuide())autoRewards();})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&checkIn()){syncHints();if(!G.active){buildHome();autoRewards();}}});
 Lib.loadCatalog().then(()=>{mergeRemoteLevels();if(!G.active)buildHome();credits();});
 }
