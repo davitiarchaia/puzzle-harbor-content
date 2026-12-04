@@ -1499,7 +1499,7 @@ let stillAgain=false;
 function groupObj(ids){const key=ids.slice().sort((a,b)=>a-b).join(',');let o=G.gcache.get(key);
   if(!o){if(G.gcache.size>300)G.gcache.clear();o=groupCanvas(ids);G.gcache.set(key,o);}return o;}
 // draw a group at the position of its anchor piece (follows the anchor's tween)
-function drawGroupWorld(o,a){const [x,y]=tweenPos(a);ctx.drawImage(o.cv,L.bx+(x+o.c0-a.c)*L.pw-L.t,L.by+(y+o.r0-a.r)*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
+function drawGroupWorld(o,a){const [x,y]=tweenPos(a),X=L.bx+(x+o.c0-a.c)*L.pw-L.t,Y=L.by+(y+o.r0-a.r)*L.pw-L.t;if(SHADOW)drawShadow(o,o.cv,o.res,X,Y);ctx.drawImage(o.cv,X,Y,o.cv.width/o.res,o.cv.height/o.res);}
 // table pieces grouped by g; a group whose members are mid-animation is drawn piece by piece
 function tableGroups(skip){const m=new Map();for(const id of G.table){if(skip&&skip.has(id))continue;const p=G.pieces[id];if(!m.has(p.g))m.set(p.g,[]);m.get(p.g).push(id);}return [...m.values()];}
 function drawIds(ids){if(ids.length===1||ids.some(i=>G.pieces[i].an)){for(const i of ids)drawPieceWorld(G.pieces[i]);return;}drawGroupWorld(groupObj(ids),G.pieces[ids[0]]);}
@@ -1520,7 +1520,15 @@ function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,
 const ease=k=>1-Math.pow(1-k,3);
 function tweenPos(p){if(!p.an)return [p.x,p.y];const k=(performance.now()-p.an.t0)/p.an.d;if(k>=1){p.an=null;return [p.x,p.y];}const e=ease(k);return [p.an.x0+(p.x-p.an.x0)*e,p.an.y0+(p.y-p.an.y0)*e];}
 function tween(p,d){p.an={x0:p.x,y0:p.y,t0:performance.now(),d:d||150};}
-function drawPieceWorld(p){const s=p.cv.width/p.cvr,[x,y]=tweenPos(p);ctx.drawImage(p.cv,L.bx+x*L.pw-L.t,L.by+y*L.pw-L.t,s,s);}
+/* soft shadow under loose pieces: blurred once into a small image and reused every frame.
+   (a live canvas shadow per piece per frame was the zoom freeze on 300/400-piece puzzles: its cost grows with the zoomed size) */
+let SHADOW=false;const SH_B=10,SH_K=2;
+function shadowSprite(o,cvs,res){if(o.sh&&o.shFor===cvs)return o.sh;
+  const w=cvs.width/res,h=cvs.height/res,c=document.createElement('canvas');c.width=Math.ceil((w+2*SH_B)*SH_K);c.height=Math.ceil((h+2*SH_B)*SH_K);
+  const g=c.getContext('2d'),OFF=4000;g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6*SH_K;g.shadowOffsetX=OFF*SH_K;g.shadowOffsetY=2*SH_K;
+  g.drawImage(cvs,SH_B*SH_K-OFF*SH_K,SH_B*SH_K,w*SH_K,h*SH_K);o.sh=c;o.shFor=cvs;return c;}
+function drawShadow(o,cvs,res,x,y){const sp=shadowSprite(o,cvs,res);ctx.drawImage(sp,x-SH_B,y-SH_B,sp.width/SH_K,sp.height/SH_K);}
+function drawPieceWorld(p){const s=p.cv.width/p.cvr,[x,y]=tweenPos(p),X=L.bx+x*L.pw-L.t,Y=L.by+y*L.pw-L.t;if(SHADOW)drawShadow(p,p.cv,p.cvr,X,Y);ctx.drawImage(p.cv,X,Y,s,s);}
 function draw(){
   raf=0;if(!G.active)return;
   const now=performance.now();let anim=false;
@@ -1541,9 +1549,7 @@ function draw(){
       const still=[],moving=[];for(const p of G.pieces)if(p.st===2)(p.an?moving:still).push(p.id);
       if(still.length){const o=stillObj(still);ctx.drawImage(o.cv,L.bx+o.c0*L.pw-L.t,L.by+o.r0*L.pw-L.t,o.cv.width/o.res,o.cv.height/o.res);}
       for(const id of moving)drawPieceWorld(G.pieces[id]);}
-    ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*dpr*zs;ctx.shadowOffsetY=2*dpr*zs;
-    for(const ids of tableGroups(drag&&drag.set))drawIds(ids);
-    ctx.restore();
+    SHADOW=true;for(const ids of tableGroups(drag&&drag.set))drawIds(ids);SHADOW=false;
     ctx.restore();ctx=ctx0;layerOK=!!drag;if(stillAgain){stillAgain=false;anim=true;layerOK=false;}}
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(layer,0,0);
   ctx.setTransform(dpr,0,0,dpr,0,0);
